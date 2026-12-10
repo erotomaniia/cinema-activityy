@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elt Chess — STAY WITH US</title>
+  <title>Elt Chess Rooms — STAY WITH US</title>
   <style>
     * {
       box-sizing: border-box;
@@ -20,7 +20,7 @@
     }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
     }
 
@@ -74,13 +74,24 @@
       margin-top: 2px;
     }
 
-    .controls-top {
+    .controls-top,
+    .room-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
 
+    .room-bar {
+      background: #10131a;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      justify-content: space-between;
+    }
+
+    input,
     select,
     button {
       padding: 8px 12px;
@@ -93,14 +104,27 @@
       cursor: pointer;
     }
 
+    input {
+      cursor: text;
+      min-width: 150px;
+    }
+
     button.main {
       background: #f5f5f7;
       color: #07080a;
     }
 
-    button:hover,
-    select:hover {
+    button.gold {
+      background: #d4af37;
+      color: #07080a;
       border-color: #d4af37;
+    }
+
+    button:hover,
+    select:hover,
+    input:focus {
+      border-color: #d4af37;
+      outline: none;
     }
 
     .layout {
@@ -157,7 +181,6 @@
       font-size: clamp(1.4rem, 4.4vw, 2.5rem);
       cursor: pointer;
       position: relative;
-      transition: background 0.12s ease;
     }
 
     .sq.light {
@@ -225,7 +248,7 @@
     }
 
     .moves-list {
-      max-height: 250px;
+      max-height: 220px;
       overflow-y: auto;
       padding: 10px;
       border-radius: 10px;
@@ -236,10 +259,10 @@
       color: #d1d5db;
     }
 
-    .tip {
+    .note {
       font-size: 0.8rem;
       color: #9ca3af;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     @media (max-width: 860px) {
@@ -263,6 +286,7 @@
 
       <div class="controls-top">
         <select id="modeSelect">
+          <option value="room">غرفة دعوة (لاعبان)</option>
           <option value="ai-med">ضد البوت (متوسط)</option>
           <option value="ai-easy">ضد البوت (سهل)</option>
           <option value="pvp">لاعبان على نفس الجهاز</option>
@@ -278,10 +302,20 @@
       </div>
     </header>
 
+    <section class="room-bar">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <button id="createRoomBtn" class="gold" type="button">إنشاء غرفة دعوة</button>
+        <input id="roomCodeInput" type="text" placeholder="كود الغرفة (مثال: ELT-482)" />
+        <button id="joinRoomBtn" type="button">انضمام للغرفة</button>
+        <button id="copyInviteBtn" type="button">نسخ الدعوة</button>
+      </div>
+      <span id="roomStatusPill" class="pill">الغرفة: غير متصل</span>
+    </section>
+
     <div class="layout">
       <section class="panel">
         <div class="status-bar">
-          <span id="turnPill" class="pill gold">الدور: الأبيض</span>
+          <span id="turnPill" class="pill gold">الدور: الأبيض ♔</span>
           <span id="statePill" class="pill">الحالة: جاري اللعب</span>
         </div>
         <div id="board" class="board-wrap"></div>
@@ -301,9 +335,11 @@
           <div id="movesBox" class="moves-list">ابدأ أول حركة على الرقعة.</div>
         </section>
 
-        <section class="panel tip">
-          <div class="section-title">ملاحظات Elt Chess</div>
-          يدعم السكربت حركة جميع القطع، القلعة (Castling)، الترقية التلقائية للوزير عند الوصول للصف الأخير، وتنبيه الكش والكش مات.
+        <section class="panel note">
+          <div class="section-title">نظام الدعوات للروم</div>
+          1. اضغط <strong>إنشاء غرفة دعوة</strong> ثم انسخ الكود أو الرابط وأرسله لصديقك في الروم.<br />
+          2. صديقك يضع الكود في الخانة ويضغط <strong>انضمام للغرفة</strong>.<br />
+          3. ملاحظة: الاستضافة الثابتة على GitHub Pages لا تملك سيرفر مزامنة خارجي خاص؛ المزامنة الفورية تعمل داخل نفس المتصفح عبر BroadcastChannel، أما المزامنة بين جهازين مختلفين عبر الإنترنت فتحتاج سيرفر/خدمة اتصال خارجية قد يقيّدها إطار النشاط في Discord.
         </section>
       </aside>
     </div>
@@ -315,18 +351,22 @@
         wK: "♔", wQ: "♕", wR: "♖", wB: "♗", wN: "♘", wP: "♙",
         bK: "♚", bQ: "♛", bR: "♜", bB: "♝", bN: "♞", bP: "♟"
       };
-
       const VALUES = { P: 100, N: 320, B: 330, R: 500, Q: 900, K: 20000 };
       const COLS = ["a", "b", "c", "d", "e", "f", "g", "h"];
 
       const boardEl = document.getElementById("board");
       const turnPill = document.getElementById("turnPill");
       const statePill = document.getElementById("statePill");
+      const roomStatusPill = document.getElementById("roomStatusPill");
       const capByWhiteEl = document.getElementById("capByWhite");
       const capByBlackEl = document.getElementById("capByBlack");
       const movesBoxEl = document.getElementById("movesBox");
       const modeSelect = document.getElementById("modeSelect");
       const sideSelect = document.getElementById("sideSelect");
+      const roomCodeInput = document.getElementById("roomCodeInput");
+      const createRoomBtn = document.getElementById("createRoomBtn");
+      const joinRoomBtn = document.getElementById("joinRoomBtn");
+      const copyInviteBtn = document.getElementById("copyInviteBtn");
       const undoBtn = document.getElementById("undoBtn");
       const newGameBtn = document.getElementById("newGameBtn");
 
@@ -335,6 +375,9 @@
       let selected = null;
       let legalMoves = [];
       let aiTimer = null;
+      let activeRoom = "";
+      let channel = null;
+      const clientId = "elt_" + Math.random().toString(36).slice(2, 8);
 
       function initBoard() {
         const b = Array.from({ length: 8 }, () => Array(8).fill(null));
@@ -398,22 +441,16 @@
       }
 
       function isSquareAttacked(board, r, c, byCol) {
-        // Pawn attacks
         const pDir = byCol === "w" ? 1 : -1;
         for (const dc of [-1, 1]) {
-          const pr = r + pDir;
-          const pc = c + dc;
+          const pr = r + pDir, pc = c + dc;
           if (inBounds(pr, pc) && board[pr][pc] === byCol + "P") return true;
         }
-
-        // Knight attacks
         const nSteps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
         for (const [dr, dc] of nSteps) {
           const nr = r + dr, nc = c + dc;
           if (inBounds(nr, nc) && board[nr][nc] === byCol + "N") return true;
         }
-
-        // King attacks
         for (let dr = -1; dr <= 1; dr++) {
           for (let dc = -1; dc <= 1; dc++) {
             if (!dr && !dc) continue;
@@ -421,8 +458,6 @@
             if (inBounds(kr, kc) && board[kr][kc] === byCol + "K") return true;
           }
         }
-
-        // Orthogonals (Rook / Queen)
         const ortho = [[-1,0],[1,0],[0,-1],[0,1]];
         for (const [dr, dc] of ortho) {
           let nr = r + dr, nc = c + dc;
@@ -432,12 +467,9 @@
               if (colorOf(p) === byCol && (typeOf(p) === "R" || typeOf(p) === "Q")) return true;
               break;
             }
-            nr += dr;
-            nc += dc;
+            nr += dr; nc += dc;
           }
         }
-
-        // Diagonals (Bishop / Queen)
         const diag = [[-1,-1],[-1,1],[1,-1],[1,1]];
         for (const [dr, dc] of diag) {
           let nr = r + dr, nc = c + dc;
@@ -447,11 +479,9 @@
               if (colorOf(p) === byCol && (typeOf(p) === "B" || typeOf(p) === "Q")) return true;
               break;
             }
-            nr += dr;
-            nc += dc;
+            nr += dr; nc += dc;
           }
         }
-
         return false;
       }
 
@@ -487,21 +517,16 @@
           const steps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
           for (const [dr, dc] of steps) {
             const nr = r + dr, nc = c + dc;
-            if (inBounds(nr, nc) && colorOf(s.board[nr][nc]) !== col) {
-              list.push({ r: nr, c: nc });
-            }
+            if (inBounds(nr, nc) && colorOf(s.board[nr][nc]) !== col) list.push({ r: nr, c: nc });
           }
         } else if (t === "K") {
           for (let dr = -1; dr <= 1; dr++) {
             for (let dc = -1; dc <= 1; dc++) {
               if (!dr && !dc) continue;
               const nr = r + dr, nc = c + dc;
-              if (inBounds(nr, nc) && colorOf(s.board[nr][nc]) !== col) {
-                list.push({ r: nr, c: nc });
-              }
+              if (inBounds(nr, nc) && colorOf(s.board[nr][nc]) !== col) list.push({ r: nr, c: nc });
             }
           }
-          // Castling
           const homeR = col === "w" ? 7 : 0;
           if (r === homeR && c === 4 && !isInCheck(s.board, col)) {
             if (s.castling[col + "K"] && !s.board[homeR][5] && !s.board[homeR][6] && s.board[homeR][7] === col + "R") {
@@ -523,18 +548,15 @@
             let nr = r + dr, nc = c + dc;
             while (inBounds(nr, nc)) {
               const target = s.board[nr][nc];
-              if (!target) {
-                list.push({ r: nr, c: nc });
-              } else {
+              if (!target) list.push({ r: nr, c: nc });
+              else {
                 if (colorOf(target) !== col) list.push({ r: nr, c: nc });
                 break;
               }
-              nr += dr;
-              nc += dc;
+              nr += dr; nc += dc;
             }
           }
         }
-
         return list;
       }
 
@@ -561,18 +583,16 @@
           next.board[tr][0] = null;
         }
 
-        if (t === "P" && (tr === 0 || tr === 7)) {
-          next.board[tr][tc] = col + "Q";
-        }
+        if (t === "P" && (tr === 0 || tr === 7)) next.board[tr][tc] = col + "Q";
 
         if (t === "K") {
           next.castling[col + "K"] = false;
           next.castling[col + "Q"] = false;
         }
-        if (fr === 7 && fc === 7 || tr === 7 && tc === 7) next.castling.wK = false;
-        if (fr === 7 && fc === 0 || tr === 7 && tc === 0) next.castling.wQ = false;
-        if (fr === 0 && fc === 7 || tr === 0 && tc === 7) next.castling.bK = false;
-        if (fr === 0 && fc === 0 || tr === 0 && tc === 0) next.castling.bQ = false;
+        if ((fr === 7 && fc === 7) || (tr === 7 && tc === 7)) next.castling.wK = false;
+        if ((fr === 7 && fc === 0) || (tr === 7 && tc === 0)) next.castling.wQ = false;
+        if ((fr === 0 && fc === 7) || (tr === 0 && tc === 7)) next.castling.bK = false;
+        if ((fr === 0 && fc === 0) || (tr === 0 && tc === 0)) next.castling.bQ = false;
 
         const label = `${GLYPHS[piece] || ""} ${COLS[fc]}${8 - fr}→${COLS[tc]}${8 - tr}${target ? "×" : ""}`;
         next.moves.push(label);
@@ -591,7 +611,6 @@
         } else {
           next.statusText = oppInCheck ? "كش ملك!" : "جاري اللعب";
         }
-
         return next;
       }
 
@@ -635,14 +654,12 @@
       function chooseAiMove(s, aiCol, level) {
         const moves = allLegalMovesForSide(s, aiCol);
         if (!moves.length) return null;
-        if (level === "ai-easy") {
-          return moves[Math.floor(Math.random() * moves.length)];
-        }
+        if (level === "ai-easy") return moves[Math.floor(Math.random() * moves.length)];
         let bestScore = -Infinity;
         let bestList = [];
         for (const m of moves) {
           const next = applyMovePure(s, m.fr, m.fc, m.tr, m.tc, m.castle);
-          const sc = evaluateBoard(next, aiCol) + (Math.random() * 14);
+          const sc = evaluateBoard(next, aiCol) + Math.random() * 14;
           if (sc > bestScore) {
             bestScore = sc;
             bestList = [m];
@@ -653,11 +670,50 @@
         return bestList[Math.floor(Math.random() * bestList.length)];
       }
 
+      function connectRoom(code) {
+        const clean = String(code || "").trim().toUpperCase();
+        if (!clean) return;
+        activeRoom = clean;
+        roomCodeInput.value = clean;
+        modeSelect.value = "room";
+
+        if (channel) {
+          try { channel.close(); } catch {}
+        }
+
+        if ("BroadcastChannel" in window) {
+          channel = new BroadcastChannel("elt_chess_" + clean);
+          channel.onmessage = function (ev) {
+            const msg = ev.data;
+            if (!msg || msg.sender === clientId) return;
+            if (msg.type === "state_sync" && msg.state) {
+              state = cloneState(msg.state);
+              selected = null;
+              legalMoves = [];
+              render();
+            }
+          };
+          channel.postMessage({ type: "request_sync", sender: clientId });
+        }
+
+        roomStatusPill.textContent = "الغرفة: " + clean;
+        roomStatusPill.className = "pill gold";
+      }
+
+      function broadcastState() {
+        if (modeSelect.value === "room" && channel && activeRoom) {
+          channel.postMessage({
+            type: "state_sync",
+            sender: clientId,
+            state: cloneState(state)
+          });
+        }
+      }
+
       function isAiTurn() {
         const mode = modeSelect.value;
-        if (mode === "pvp") return false;
-        const humanSide = sideSelect.value;
-        return state.turn !== humanSide;
+        if (mode !== "ai-easy" && mode !== "ai-med") return false;
+        return state.turn !== sideSelect.value;
       }
 
       function scheduleAiIfNeeded() {
@@ -688,6 +744,7 @@
           selected = null;
           legalMoves = [];
           render();
+          broadcastState();
           scheduleAiIfNeeded();
           return;
         }
@@ -704,7 +761,7 @@
 
       function render() {
         boardEl.innerHTML = "";
-        const flip = modeSelect.value !== "pvp" && sideSelect.value === "b";
+        const flip = sideSelect.value === "b";
         const kingInCheck = isInCheck(state.board, state.turn) ? findKing(state.board, state.turn) : null;
 
         for (let vr = 0; vr < 8; vr++) {
@@ -712,18 +769,13 @@
             const r = flip ? 7 - vr : vr;
             const c = flip ? 7 - vc : vc;
             const sq = document.createElement("div");
-            const isLight = (r + c) % 2 === 0;
-            sq.className = "sq " + (isLight ? "light" : "dark");
+            sq.className = "sq " + ((r + c) % 2 === 0 ? "light" : "dark");
 
-            if (selected && selected.r === r && selected.c === c) {
-              sq.classList.add("selected");
-            }
+            if (selected && selected.r === r && selected.c === c) sq.classList.add("selected");
             if (state.lastMove && ((state.lastMove.fr === r && state.lastMove.fc === c) || (state.lastMove.tr === r && state.lastMove.tc === c))) {
               sq.classList.add("last-move");
             }
-            if (kingInCheck && kingInCheck.r === r && kingInCheck.c === c) {
-              sq.classList.add("in-check");
-            }
+            if (kingInCheck && kingInCheck.r === r && kingInCheck.c === c) sq.classList.add("in-check");
 
             const vm = legalMoves.find(m => m.r === r && m.c === c);
             if (vm) {
@@ -741,51 +793,73 @@
 
         turnPill.textContent = "الدور: " + (state.turn === "w" ? "الأبيض ♔" : "الأسود ♚");
         statePill.textContent = "الحالة: " + state.statusText;
-
-        capByWhiteEl.textContent = state.capturedW.length
-          ? state.capturedW.map(p => GLYPHS[p]).join(" ")
-          : "—";
-        capByBlackEl.textContent = state.capturedB.length
-          ? state.capturedB.map(p => GLYPHS[p]).join(" ")
-          : "—";
+        capByWhiteEl.textContent = state.capturedW.length ? state.capturedW.map(p => GLYPHS[p]).join(" ") : "—";
+        capByBlackEl.textContent = state.capturedB.length ? state.capturedB.map(p => GLYPHS[p]).join(" ") : "—";
 
         if (!state.moves.length) {
           movesBoxEl.textContent = "ابدأ أول حركة على الرقعة.";
         } else {
-          movesBoxEl.innerHTML = state.moves
-            .map((m, idx) => `<div>${idx + 1}. ${m}</div>`)
-            .join("");
+          movesBoxEl.innerHTML = state.moves.map((m, idx) => `<div>${idx + 1}. ${m}</div>`).join("");
           movesBoxEl.scrollTop = movesBoxEl.scrollHeight;
         }
       }
 
-      function startNewGame() {
+      function startNewGame(sync = true) {
         clearTimeout(aiTimer);
         state = initBoard();
         history = [];
         selected = null;
         legalMoves = [];
         render();
+        if (sync) broadcastState();
         scheduleAiIfNeeded();
       }
 
-      newGameBtn.addEventListener("click", startNewGame);
-      modeSelect.addEventListener("change", startNewGame);
-      sideSelect.addEventListener("change", startNewGame);
+      createRoomBtn.addEventListener("click", () => {
+        const code = "ELT-" + Math.floor(100 + Math.random() * 900);
+        connectRoom(code);
+        startNewGame(true);
+      });
+
+      joinRoomBtn.addEventListener("click", () => {
+        if (!roomCodeInput.value.trim()) return;
+        connectRoom(roomCodeInput.value.trim());
+      });
+
+      copyInviteBtn.addEventListener("click", () => {
+        const code = roomCodeInput.value.trim().toUpperCase() || activeRoom;
+        if (!code) return;
+        const base = window.location.href.split("?")[0];
+        const inviteText = `كود غرفة شطرنج Elt: ${code}\n${base}?room=${encodeURIComponent(code)}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(inviteText).catch(() => {});
+        }
+        roomStatusPill.textContent = "تم نسخ الدعوة: " + code;
+      });
+
+      newGameBtn.addEventListener("click", () => startNewGame(true));
+      modeSelect.addEventListener("change", () => startNewGame(false));
+      sideSelect.addEventListener("change", () => render());
 
       undoBtn.addEventListener("click", () => {
         clearTimeout(aiTimer);
         if (!history.length) return;
         state = history.pop();
-        if (modeSelect.value !== "pvp" && isAiTurn() && history.length) {
+        if ((modeSelect.value === "ai-easy" || modeSelect.value === "ai-med") && isAiTurn() && history.length) {
           state = history.pop();
         }
         selected = null;
         legalMoves = [];
         render();
+        broadcastState();
       });
 
-      startNewGame();
+      const params = new URLSearchParams(window.location.search);
+      const urlRoom = params.get("room");
+      startNewGame(false);
+      if (urlRoom) {
+        connectRoom(urlRoom);
+      }
     })();
   </script>
 </body>
