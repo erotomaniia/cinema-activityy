@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elt Cinema & Browser — STAY WITH US</title>
+  <title>Elt Hub — STAY WITH US</title>
   <style>
     :root {
       --bg: #07080a;
       --panel: #101216;
       --panel-2: #161920;
-      --border: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.12);
       --text: #f5f5f7;
       --muted: #9ca3af;
       --silver: #d1d5db;
       --gold: #d4af37;
+      --ok: #22c55e;
     }
 
     * {
@@ -23,639 +24,354 @@
     }
 
     body {
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background:
         radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.06), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.06), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.07), transparent 42%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 20px;
+      padding: 18px;
     }
 
     .wrap {
-      max-width: 1160px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
     .hero {
-      display: grid;
-      grid-template-columns: 105px 1fr auto;
-      gap: 18px;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
+      gap: 16px;
       background: linear-gradient(135deg, rgba(22, 25, 32, 0.96), rgba(10, 12, 16, 0.98));
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 18px 22px;
-      margin-bottom: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
     }
 
-    .logo-frame {
-      width: 105px;
-      height: 105px;
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .elt-emblem {
+      width: 64px;
+      height: 64px;
       border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: #050608;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: linear-gradient(160deg, #1b1f29, #090a0d);
       display: grid;
       place-items: center;
-    }
-
-    .logo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: contrast(1.08);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text);
     }
 
     .brand-title {
-      font-size: 2rem;
-      letter-spacing: 2px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.75rem;
       font-weight: 700;
       line-height: 1.1;
     }
 
     .brand-sub {
-      margin-top: 4px;
-      font-size: 0.85rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--silver);
-      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 2.5px;
+      color: var(--gold);
+      margin-top: 3px;
     }
 
     .brand-quote {
-      margin-top: 6px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      font-family: system-ui, -apple-system, sans-serif;
+      margin-top: 4px;
     }
 
-    .mode-switch {
+    .top-actions {
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .mode-btn,
-    .action-btn {
+    .btn {
       padding: 9px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--panel-2);
       color: var(--text);
-      font-family: system-ui, -apple-system, sans-serif;
       font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: 0.18s ease;
+      text-decoration: none;
+      transition: 0.16s ease;
     }
 
-    .mode-btn.active {
+    .btn:hover {
+      border-color: var(--gold);
+    }
+
+    .btn.primary {
       background: var(--text);
       color: #090a0d;
-      font-weight: 700;
       border-color: var(--text);
-    }
-
-    .browser-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-
-    .url-input {
-      flex: 1;
-      min-width: 240px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .url-input:focus {
-      border-color: var(--gold);
-    }
-
-    .bookmarks {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-
-    .bookmark-chip {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--silver);
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .bookmark-chip:hover {
-      border-color: var(--gold);
-      color: var(--text);
     }
 
     .stage {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 24px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
 
-    .stage-top {
+    .stage-header {
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stats {
+      display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
     }
 
-    .stage-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .stage-tag {
-      font-size: 0.8rem;
-      color: var(--gold);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      padding: 4px 10px;
+    .pill {
+      padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(212, 175, 55, 0.08);
-    }
-
-    .screen-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      max-height: 58vh;
-      background: #000;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .screen-box iframe,
-    .screen-box video {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-      background: #000;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .stage-note {
-      margin-top: 10px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-family: system-ui, -apple-system, sans-serif;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .ext-link {
-      color: var(--text);
       background: var(--panel-2);
       border: 1px solid var(--border);
-      padding: 6px 11px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.8rem;
-    }
-
-    .ext-link:hover {
-      border-color: var(--gold);
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .card.selected {
-      border-color: var(--gold);
-    }
-
-    .thumb {
-      height: 135px;
-      background:
-        linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.85)),
-        #0c0e13;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .thumb-label {
-      font-size: 1.02rem;
       color: var(--silver);
     }
 
-    .card-body {
+    .pill.gold {
+      color: var(--gold);
+      border-color: rgba(212, 175, 55, 0.35);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    canvas {
+      width: 100%;
+      height: 390px;
+      display: block;
+      border-radius: 14px;
+      background: #050608;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      touch-action: none;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .link-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      flex: 1;
-      font-family: system-ui, -apple-system, sans-serif;
     }
 
-    .card-name {
-      font-size: 0.98rem;
-      font-weight: 700;
+    .link-card h3 {
+      font-size: 0.96rem;
     }
 
-    .card-desc {
-      font-size: 0.82rem;
+    .link-card p {
+      font-size: 0.8rem;
       color: var(--muted);
-    }
-
-    .card-btn {
-      margin-top: auto;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: var(--panel-2);
-      color: var(--text);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .card-btn:hover {
-      background: var(--text);
-      color: #090a0d;
-    }
-
-    @media (max-width: 720px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-      .logo-frame {
-        margin: 0 auto;
-      }
-      .mode-switch {
-        justify-content: center;
-      }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="hero">
-      <div class="logo-frame">
-        <img
-          src="https://cdn.discordapp.com/attachments/1580577057354551328/1580601657262088422/image.png?ex=6b1c1181&is=6b1ac001&hm=822db95a82524ab47d7ad4245b45227d32d569f2aa8f1a7b4b26c721340ae732&"
-          alt="Elt Logo"
-          onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: 'Elt', style: 'font-size:1.8rem;font-weight:700;' }))"
-        />
+      <div class="brand-box">
+        <div class="elt-emblem">Elt</div>
+        <div>
+          <div class="brand-title">Elt Lounge</div>
+          <div class="brand-sub">STAY WITH US</div>
+          <div class="brand-quote">Cold water feels warm when your hands are freezing.</div>
+        </div>
       </div>
 
-      <div>
-        <div class="brand-title">Elt</div>
-        <div class="brand-sub">STAY WITH US</div>
-        <div class="brand-quote">Cold water feels warm when your hands are freezing.</div>
-      </div>
-
-      <div class="mode-switch">
-        <button id="btnBrowserMode" class="mode-btn active" type="button">متصفح الروابط</button>
-        <button id="btnYtMode" class="mode-btn" type="button">مشغّل يوتيوب</button>
-        <button id="btnMp4Mode" class="mode-btn" type="button">مشغّل MP4 مباشر</button>
+      <div class="top-actions">
+        <button id="restartBtn" class="btn primary" type="button">بدء / إعادة اللعب</button>
+        <button id="pauseBtn" class="btn" type="button">إيقاف / استئناف</button>
       </div>
     </header>
 
     <section class="stage">
-      <div class="stage-top">
-        <div id="nowTitle" class="stage-title">متصفح Elt السريع</div>
-        <div id="modeBadge" class="stage-tag">وضع متصفح الروابط</div>
+      <div class="stage-header">
+        <div class="stats">
+          <span id="scorePill" class="pill gold">النقاط: 0</span>
+          <span id="bestPill" class="pill">أعلى نتيجة: 0</span>
+          <span id="statusPill" class="pill">الحالة: جاهز</span>
+        </div>
+        <span class="pill">تحكم: الأسهم ⬅️ ➡️ أو تحريك الماوس / اللمس</span>
       </div>
 
-      <div id="browserControls" class="browser-bar">
-        <input
-          id="urlInput"
-          class="url-input"
-          type="text"
-          placeholder="الصق رابط موقع أو يوتيوب أو ملف MP4 هنا (مثال: https://www.youtube.com/watch?v=...)"
-        />
-        <button id="goBtn" class="action-btn" type="button">فتح الرابط</button>
-        <button id="saveBookmarkBtn" class="action-btn" type="button">حفظ في القائمة</button>
-      </div>
+      <canvas id="gameCanvas" width="960" height="390"></canvas>
 
-      <div id="bookmarksBar" class="bookmarks"></div>
-
-      <div class="screen-box">
-        <iframe
-          id="webFrame"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
-        <video
-          id="mp4Player"
-          class="hidden"
-          controls
-          playsinline
-          preload="metadata"
-        ></video>
-      </div>
-
-      <div class="stage-note">
-        <span id="statusText">اكتب رابطاً واضغط "فتح الرابط" — إذا حجب الموقع الإطار استخدم زر الفتح الخارجي</span>
-        <a id="externalLink" class="ext-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">فتح في نافذة خارجية</a>
+      <div class="controls-row">
+        <span>اجمع النجوم الذهبية وتجنب الكتل الحمراء — يشتغل 100% محلياً داخل النشاط</span>
+        <span style="color: var(--ok);">● متصل ويعمل</span>
       </div>
     </section>
 
-    <section id="itemsGrid" class="cards"></section>
+    <section class="quick-links">
+      <div class="link-card">
+        <h3>YouTube</h3>
+        <p>المواقع الخارجية غالباً تمنع العرض داخل الإطار، افتحه في نافذة مستقلة.</p>
+        <a class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">فتح YouTube</a>
+      </div>
+
+      <div class="link-card">
+        <h3>GitHub</h3>
+        <p>إدارة مستودعاتك وتعديلات الكود بسهولة في نافذة خارجية.</p>
+        <a class="btn" href="https://github.com/" target="_blank" rel="noopener noreferrer">فتح GitHub</a>
+      </div>
+
+      <div class="link-card">
+        <h3>Discord Developer Portal</h3>
+        <p>مراجعة إعدادات Activity و URL Mappings لتطبيق Move.ce.</p>
+        <a class="btn" href="https://discord.com/developers/applications" target="_blank" rel="noopener noreferrer">فتح Developer Portal</a>
+      </div>
+    </section>
   </div>
 
   <script>
-    const PRESET_ITEMS = [
-      {
-        title: "Lofi Classical & Ambient Session",
-        category: "Elt Lounge • YouTube",
-        youtubeId: "jfKfPfyJRdk",
-        mp4Url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
-      },
-      {
-        title: "Cinematic Night Drive",
-        category: "Elt Night • YouTube",
-        youtubeId: "5qap5aO4i9A",
-        mp4Url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscape.mp4"
-      },
-      {
-        title: "Tears of Steel Short",
-        category: "Elt Cinema • Sci-Fi",
-        youtubeId: "R6MlUcm9T8Y",
-        mp4Url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"
-      },
-      {
-        title: "Big Buck Bunny Clip",
-        category: "Elt Theatre • Animation",
-        youtubeId: "aqz-KE-bpKQ",
-        mp4Url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
-      }
-    ];
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
 
-    const DEFAULT_BOOKMARKS = [
-      { name: "YouTube", url: "https://www.youtube.com/" },
-      { name: "GitHub", url: "https://github.com/" },
-      { name: "Wikipedia", url: "https://ar.wikipedia.org/" }
-    ];
+    const scorePill = document.getElementById("scorePill");
+    const bestPill = document.getElementById("bestPill");
+    const statusPill = document.getElementById("statusPill");
+    const restartBtn = document.getElementById("restartBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
 
-    let mode = "browser"; // "browser" | "yt" | "mp4"
-    let selectedPreset = 0;
+    let bestScore = 0;
+    try {
+      bestScore = Number(localStorage.getItem("elt_best_score") || "0") || 0;
+    } catch {}
+    bestPill.textContent = `أعلى نتيجة: ${bestScore}`;
 
-    const webFrame = document.getElementById("webFrame");
-    const mp4Player = document.getElementById("mp4Player");
-    const browserControls = document.getElementById("browserControls");
-    const bookmarksBar = document.getElementById("bookmarksBar");
-    const urlInput = document.getElementById("urlInput");
-    const goBtn = document.getElementById("goBtn");
-    const saveBookmarkBtn = document.getElementById("saveBookmarkBtn");
-    const btnBrowserMode = document.getElementById("btnBrowserMode");
-    const btnYtMode = document.getElementById("btnYtMode");
-    const btnMp4Mode = document.getElementById("btnMp4Mode");
-    const nowTitle = document.getElementById("nowTitle");
-    const modeBadge = document.getElementById("modeBadge");
-    const statusText = document.getElementById("statusText");
-    const externalLink = document.getElementById("externalLink");
-    const itemsGrid = document.getElementById("itemsGrid");
+    const player = {
+      x: canvas.width / 2 - 26,
+      y: canvas.height - 46,
+      w: 52,
+      h: 18,
+      speed: 8
+    };
 
-    function normalizeUrl(raw) {
-      const trimmed = raw.trim();
-      if (!trimmed) return "";
-      if (/^https?:\/\//i.test(trimmed)) return trimmed;
-      return `https://${trimmed}`;
+    let keys = { left: false, right: false };
+    let entities = [];
+    let score = 0;
+    let frameCount = 0;
+    let running = true;
+    let gameOver = false;
+
+    function resetGame() {
+      entities = [];
+      score = 0;
+      frameCount = 0;
+      running = true;
+      gameOver = false;
+      player.x = canvas.width / 2 - player.w / 2;
+      scorePill.textContent = "النقاط: 0";
+      statusPill.textContent = "الحالة: قيد اللعب";
     }
 
-    function extractYouTubeId(url) {
-      const watchMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
-      if (watchMatch) return watchMatch[1];
-      const shortMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
-      if (shortMatch) return shortMatch[1];
-      const embedMatch = url.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]{6,})/);
-      if (embedMatch) return embedMatch[1];
-      return null;
-    }
-
-    function getBookmarks() {
-      try {
-        const saved = JSON.parse(localStorage.getItem("elt_bookmarks") || "null");
-        return Array.isArray(saved) && saved.length ? saved : DEFAULT_BOOKMARKS;
-      } catch {
-        return DEFAULT_BOOKMARKS;
-      }
-    }
-
-    function saveBookmarks(list) {
-      try {
-        localStorage.setItem("elt_bookmarks", JSON.stringify(list));
-      } catch {}
-    }
-
-    function renderBookmarks() {
-      const list = getBookmarks();
-      bookmarksBar.innerHTML = "";
-      list.forEach((bm) => {
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "bookmark-chip";
-        chip.textContent = bm.name;
-        chip.addEventListener("click", () => {
-          urlInput.value = bm.url;
-          openCustomUrl(bm.url);
-        });
-        bookmarksBar.appendChild(chip);
+    function spawnEntity() {
+      const isStar = Math.random() < 0.45;
+      entities.push({
+        x: Math.random() * (canvas.width - 32) + 16,
+        y: -20,
+        r: isStar ? 10 : 14,
+        vy: (isStar ? 3.2 : 4.1) + Math.min(4, score * 0.08),
+        type: isStar ? "star" : "block"
       });
     }
 
-    function setMode(newMode) {
-      mode = newMode;
-      btnBrowserMode.classList.toggle("active", mode === "browser");
-      btnYtMode.classList.toggle("active", mode === "yt");
-      btnMp4Mode.classList.toggle("active", mode === "mp4");
+    function update() {
+      if (!running || gameOver) return;
+      frameCount++;
 
-      const isMp4 = mode === "mp4";
-      webFrame.classList.toggle("hidden", isMp4);
-      mp4Player.classList.toggle("hidden", !isMp4);
-      browserControls.classList.toggle("hidden", mode !== "browser");
-      bookmarksBar.classList.toggle("hidden", mode !== "browser");
+      if (keys.left) player.x -= player.speed;
+      if (keys.right) player.x += player.speed;
+      player.x = Math.max(8, Math.min(canvas.width - player.w - 8, player.x));
 
-      if (mode === "browser") {
-        modeBadge.textContent = "وضع متصفح الروابط";
-      } else if (mode === "yt") {
-        modeBadge.textContent = "وضع يوتيوب";
-      } else {
-        modeBadge.textContent = "وضع MP4 مباشر";
+      if (frameCount % 26 === 0) {
+        spawnEntity();
       }
-    }
 
-    function openCustomUrl(rawUrl) {
-      const url = normalizeUrl(rawUrl);
-      if (!url) return;
+      for (let i = entities.length - 1; i >= 0; i--) {
+        const e = entities[i];
+        e.y += e.vy;
 
-      setMode("browser");
-      mp4Player.pause();
-      externalLink.href = url;
-      nowTitle.textContent = `الرابط: ${url}`;
+        const hitX = e.x + e.r > player.x && e.x - e.r < player.x + player.w;
+        const hitY = e.y + e.r > player.y && e.y - e.r < player.y + player.h;
 
-      const ytId = extractYouTubeId(url);
-      if (ytId) {
-        webFrame.src = `https://www.youtube.com/embed/${ytId}?rel=0`;
-        statusText.textContent = "تم تحويل رابط يوتيوب إلى وضع التضمين";
-      } else if (/\.mp4(\?.*)?$/i.test(url)) {
-        setMode("mp4");
-        mp4Player.src = url;
-        mp4Player.load();
-        statusText.textContent = "تم تحميل ملف MP4 المباشر";
-      } else {
-        webFrame.src = url;
-        statusText.textContent = "محاولة فتح الرابط داخل الإطار (بعض المواقع تمنع العرض داخل الإطارات)";
-      }
-    }
-
-    function playPreset(index, autoplay = true) {
-      const item = PRESET_ITEMS[index];
-      if (!item) return;
-      selectedPreset = index;
-      nowTitle.textContent = `العرض الحالي: ${item.title}`;
-
-      if (mode === "mp4") {
-        webFrame.src = "";
-        mp4Player.src = item.mp4Url;
-        mp4Player.load();
-        externalLink.href = item.mp4Url;
-        statusText.textContent = "جاري تحميل ملف MP4 المباشر...";
-        if (autoplay) {
-          mp4Player.play().then(() => {
-            statusText.textContent = "المقطع يعمل الآن";
-          }).catch(() => {
-            statusText.textContent = "اضغط زر التشغيل داخل المشغّل أو افتحه خارجياً";
-          });
+        if (hitX && hitY) {
+          if (e.type === "star") {
+            score += 10;
+            scorePill.textContent = `النقاط: ${score}`;
+            if (score > bestScore) {
+              bestScore = score;
+              bestPill.textContent = `أعلى نتيجة: ${bestScore}`;
+              try {
+                localStorage.setItem("elt_best_score", String(bestScore));
+              } catch {}
+            }
+            entities.splice(i, 1);
+            continue;
+          } else {
+            gameOver = true;
+            statusPill.textContent = "الحالة: انتهت الجولة — اضغط بدء / إعادة اللعب";
+            break;
+          }
         }
-      } else {
-        setMode("yt");
-        mp4Player.pause();
-        const params = autoplay ? "?autoplay=1&rel=0" : "?rel=0";
-        webFrame.src = `https://www.youtube.com/embed/${item.youtubeId}${params}`;
-        externalLink.href = `https://www.youtube.com/watch?v=${item.youtubeId}`;
-        statusText.textContent = "تم تحميل مقطع يوتيوب";
+
+        if (e.y - e.r > canvas.height + 20) {
+          entities.splice(i, 1);
+        }
       }
-
-      renderPresets();
     }
 
-    function renderPresets() {
-      itemsGrid.innerHTML = "";
-      PRESET_ITEMS.forEach((item, idx) => {
-        const card = document.createElement("article");
-        card.className = `card${idx === selectedPreset ? " selected" : ""}`;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        const thumb = document.createElement("div");
-        thumb.className = "thumb";
-        const label = document.createElement("div");
-        label.className = "thumb-label";
-        label.textContent = item.title;
-        thumb.appendChild(label);
+      ctx.fillStyle = "#080a0f";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        const body = document.createElement("div");
-        body.className = "card-body";
-
-        const name = document.createElement("h3");
-        name.className = "card-name";
-        name.textContent = item.title;
-
-        const desc = document.createElement("p");
-        desc.className = "card-desc";
-        desc.textContent = item.category;
-
-        const btn = document.createElement("button");
-        btn.className = "card-btn";
-        btn.type = "button";
-        btn.textContent = idx === selectedPreset ? "▶ قيد العرض" : "▶ تشغيل المقطع";
-        btn.addEventListener("click", () => playPreset(idx, true));
-
-        body.append(name, desc, btn);
-        card.append(thumb, body);
-        itemsGrid.appendChild(card);
-      });
-    }
-
-    goBtn.addEventListener("click", () => openCustomUrl(urlInput.value));
-    urlInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") openCustomUrl(urlInput.value);
-    });
-
-    saveBookmarkBtn.addEventListener("click", () => {
-      const url = normalizeUrl(urlInput.value);
-      if (!url) return;
-      const list = getBookmarks();
-      let label = url;
-      try {
-        label = new URL(url).hostname.replace(/^www\./, "");
-      } catch {}
-      list.push({ name: label, url });
-      saveBookmarks(list);
-      renderBookmarks();
-      statusText.textContent = `تم حفظ ${label} في قائمة الروابط السريعة`;
-    });
-
-    btnBrowserMode.addEventListener("click", () => setMode("browser"));
-    btnYtMode.addEventListener("click", () => {
-      setMode("yt");
-      playPreset(selectedPreset, true);
-    });
-    btnMp4Mode.addEventListener("click", () => {
-      setMode("mp4");
-      playPreset(selectedPreset, true);
-    });
-
-    mp4Player.addEventListener("playing", () => {
-      statusText.textContent = "المقطع يعمل الآن";
-    });
-
-    renderBookmarks();
-    renderPresets();
-    setMode("browser");
-  </script>
-</body>
-</html>
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.04)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < canvas.width; x += 48) {
+        ctx.beginPath();
+        ctx.move
