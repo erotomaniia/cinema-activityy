@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinema Activity</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0d1017;
+      color: #f4f6fb;
+      padding: 24px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .search {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #262e40;
+      background: #161b26;
+      color: #fff;
+      min-width: 220px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #161b26;
+      border: 1px solid #262e40;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      padding: 14px;
+    }
+    .card-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .card-meta {
+      font-size: 0.85rem;
+      color: #9aa5b8;
+      margin-bottom: 12px;
+    }
+    .btn {
+      width: 100%;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 8px;
+      background: #e50914;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .player-box {
+      margin-top: 28px;
+      background: #161b26;
+      border: 1px solid #262e40;
+      border-radius: 14px;
+      padding: 18px;
+      display: none;
+    }
+    .player-box.active { display: block; }
+    video {
+      width: 100%;
+      max-height: 440px;
+      border-radius: 10px;
+      background: #000;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🎬 قاعة السينما</h1>
+    <input id="searchInput" class="search" type="text" placeholder="ابحث عن فيلم..." />
+  </div>
+
+  <div id="grid" class="grid"></div>
+
+  <div id="playerBox" class="player-box">
+    <h2 id="nowPlaying">المشغل</h2>
+    <video id="videoPlayer" controls></video>
+  </div>
+
+  <script>
+    const MOVIES = [
+      {
+        title: "Inception",
+        year: "2010",
+        genre: "خيال علمي",
+        poster: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80",
+        video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+      },
+      {
+        title: "Interstellar",
+        year: "2014",
+        genre: "خيال علمي",
+        poster: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80",
+        video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+      },
+      {
+        title: "The Dark Knight",
+        year: "2008",
+        genre: "أكشن",
+        poster: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=800&q=80",
+        video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
+      }
+    ];
+
+    const grid = document.getElementById("grid");
+    const searchInput = document.getElementById("searchInput");
+    const playerBox = document.getElementById("playerBox");
+    const nowPlaying = document.getElementById("nowPlaying");
+    const videoPlayer = document.getElementById("videoPlayer");
+
+    function renderMovies(list) {
+      grid.innerHTML = "";
+      list.forEach((movie) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${movie.poster}" alt="${movie.title}" />
+          <div class="card-body">
+            <div class="card-title">${movie.title}</div>
+            <div class="card-meta">${movie.genre} • ${movie.year}</div>
+            <button class="btn">▶ تشغيل</button>
+          </div>
+        `;
+        card.querySelector("button").onclick = () => {
+          playerBox.classList.add("active");
+          nowPlaying.textContent = `يشغّل الآن: ${movie.title}`;
+          videoPlayer.src = movie.video;
+          videoPlayer.play();
+          playerBox.scrollIntoView({ behavior: "smooth" });
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      renderMovies(MOVIES.filter((m) => m.title.toLowerCase().includes(q) || m.genre.toLowerCase().includes(q)));
+    });
+
+    renderMovies(MOVIES);
+  </script>
+</body>
+</html>
