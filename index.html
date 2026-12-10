@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elt Cinema — STAY WITH US</title>
+  <title>Elt Cinema & Browser — STAY WITH US</title>
   <style>
     :root {
       --bg: #07080a;
@@ -13,7 +13,6 @@
       --text: #f5f5f7;
       --muted: #9ca3af;
       --silver: #d1d5db;
-      --accent: #e5e7eb;
       --gold: #d4af37;
     }
 
@@ -35,26 +34,26 @@
     }
 
     .wrap {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
     }
 
     .hero {
       display: grid;
-      grid-template-columns: 110px 1fr auto;
+      grid-template-columns: 105px 1fr auto;
       gap: 18px;
       align-items: center;
       background: linear-gradient(135deg, rgba(22, 25, 32, 0.96), rgba(10, 12, 16, 0.98));
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px 22px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
 
     .logo-frame {
-      width: 110px;
-      height: 110px;
+      width: 105px;
+      height: 105px;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -74,7 +73,6 @@
       font-size: 2rem;
       letter-spacing: 2px;
       font-weight: 700;
-      color: var(--text);
       line-height: 1.1;
     }
 
@@ -100,7 +98,8 @@
       flex-wrap: wrap;
     }
 
-    .mode-btn {
+    .mode-btn,
+    .action-btn {
       padding: 9px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -117,6 +116,53 @@
       color: #090a0d;
       font-weight: 700;
       border-color: var(--text);
+    }
+
+    .browser-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .url-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .url-input:focus {
+      border-color: var(--gold);
+    }
+
+    .bookmarks {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .bookmark-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--silver);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .bookmark-chip:hover {
+      border-color: var(--gold);
+      color: var(--text);
     }
 
     .stage {
@@ -192,7 +238,7 @@
       color: var(--text);
       background: var(--panel-2);
       border: 1px solid var(--border);
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 8px;
       text-decoration: none;
       font-size: 0.8rem;
@@ -228,7 +274,7 @@
     }
 
     .thumb {
-      height: 145px;
+      height: 135px;
       background:
         linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.85)),
         #0c0e13;
@@ -241,8 +287,7 @@
     }
 
     .thumb-label {
-      font-size: 1.05rem;
-      letter-spacing: 1px;
+      font-size: 1.02rem;
       color: var(--silver);
     }
 
@@ -274,7 +319,6 @@
       color: var(--text);
       font-weight: 700;
       cursor: pointer;
-      transition: 0.15s ease;
     }
 
     .card-btn:hover {
@@ -314,18 +358,304 @@
       </div>
 
       <div class="mode-switch">
-        <button id="btnYtMode" class="mode-btn active" type="button">مشغّل يوتيوب</button>
+        <button id="btnBrowserMode" class="mode-btn active" type="button">متصفح الروابط</button>
+        <button id="btnYtMode" class="mode-btn" type="button">مشغّل يوتيوب</button>
         <button id="btnMp4Mode" class="mode-btn" type="button">مشغّل MP4 مباشر</button>
       </div>
     </header>
 
     <section class="stage">
       <div class="stage-top">
-        <div id="nowTitle" class="stage-title">اختر مقطعاً لبدء العرض</div>
-        <div id="modeBadge" class="stage-tag">وضع يوتيوب</div>
+        <div id="nowTitle" class="stage-title">متصفح Elt السريع</div>
+        <div id="modeBadge" class="stage-tag">وضع متصفح الروابط</div>
       </div>
+
+      <div id="browserControls" class="browser-bar">
+        <input
+          id="urlInput"
+          class="url-input"
+          type="text"
+          placeholder="الصق رابط موقع أو يوتيوب أو ملف MP4 هنا (مثال: https://www.youtube.com/watch?v=...)"
+        />
+        <button id="goBtn" class="action-btn" type="button">فتح الرابط</button>
+        <button id="saveBookmarkBtn" class="action-btn" type="button">حفظ في القائمة</button>
+      </div>
+
+      <div id="bookmarksBar" class="bookmarks"></div>
 
       <div class="screen-box">
         <iframe
-          id="ytFrame"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in
+          id="webFrame"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+        <video
+          id="mp4Player"
+          class="hidden"
+          controls
+          playsinline
+          preload="metadata"
+        ></video>
+      </div>
+
+      <div class="stage-note">
+        <span id="statusText">اكتب رابطاً واضغط "فتح الرابط" — إذا حجب الموقع الإطار استخدم زر الفتح الخارجي</span>
+        <a id="externalLink" class="ext-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">فتح في نافذة خارجية</a>
+      </div>
+    </section>
+
+    <section id="itemsGrid" class="cards"></section>
+  </div>
+
+  <script>
+    const PRESET_ITEMS = [
+      {
+        title: "Lofi Classical & Ambient Session",
+        category: "Elt Lounge • YouTube",
+        youtubeId: "jfKfPfyJRdk",
+        mp4Url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+      },
+      {
+        title: "Cinematic Night Drive",
+        category: "Elt Night • YouTube",
+        youtubeId: "5qap5aO4i9A",
+        mp4Url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscape.mp4"
+      },
+      {
+        title: "Tears of Steel Short",
+        category: "Elt Cinema • Sci-Fi",
+        youtubeId: "R6MlUcm9T8Y",
+        mp4Url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"
+      },
+      {
+        title: "Big Buck Bunny Clip",
+        category: "Elt Theatre • Animation",
+        youtubeId: "aqz-KE-bpKQ",
+        mp4Url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+      }
+    ];
+
+    const DEFAULT_BOOKMARKS = [
+      { name: "YouTube", url: "https://www.youtube.com/" },
+      { name: "GitHub", url: "https://github.com/" },
+      { name: "Wikipedia", url: "https://ar.wikipedia.org/" }
+    ];
+
+    let mode = "browser"; // "browser" | "yt" | "mp4"
+    let selectedPreset = 0;
+
+    const webFrame = document.getElementById("webFrame");
+    const mp4Player = document.getElementById("mp4Player");
+    const browserControls = document.getElementById("browserControls");
+    const bookmarksBar = document.getElementById("bookmarksBar");
+    const urlInput = document.getElementById("urlInput");
+    const goBtn = document.getElementById("goBtn");
+    const saveBookmarkBtn = document.getElementById("saveBookmarkBtn");
+    const btnBrowserMode = document.getElementById("btnBrowserMode");
+    const btnYtMode = document.getElementById("btnYtMode");
+    const btnMp4Mode = document.getElementById("btnMp4Mode");
+    const nowTitle = document.getElementById("nowTitle");
+    const modeBadge = document.getElementById("modeBadge");
+    const statusText = document.getElementById("statusText");
+    const externalLink = document.getElementById("externalLink");
+    const itemsGrid = document.getElementById("itemsGrid");
+
+    function normalizeUrl(raw) {
+      const trimmed = raw.trim();
+      if (!trimmed) return "";
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return `https://${trimmed}`;
+    }
+
+    function extractYouTubeId(url) {
+      const watchMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
+      if (watchMatch) return watchMatch[1];
+      const shortMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
+      if (shortMatch) return shortMatch[1];
+      const embedMatch = url.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]{6,})/);
+      if (embedMatch) return embedMatch[1];
+      return null;
+    }
+
+    function getBookmarks() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("elt_bookmarks") || "null");
+        return Array.isArray(saved) && saved.length ? saved : DEFAULT_BOOKMARKS;
+      } catch {
+        return DEFAULT_BOOKMARKS;
+      }
+    }
+
+    function saveBookmarks(list) {
+      try {
+        localStorage.setItem("elt_bookmarks", JSON.stringify(list));
+      } catch {}
+    }
+
+    function renderBookmarks() {
+      const list = getBookmarks();
+      bookmarksBar.innerHTML = "";
+      list.forEach((bm) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "bookmark-chip";
+        chip.textContent = bm.name;
+        chip.addEventListener("click", () => {
+          urlInput.value = bm.url;
+          openCustomUrl(bm.url);
+        });
+        bookmarksBar.appendChild(chip);
+      });
+    }
+
+    function setMode(newMode) {
+      mode = newMode;
+      btnBrowserMode.classList.toggle("active", mode === "browser");
+      btnYtMode.classList.toggle("active", mode === "yt");
+      btnMp4Mode.classList.toggle("active", mode === "mp4");
+
+      const isMp4 = mode === "mp4";
+      webFrame.classList.toggle("hidden", isMp4);
+      mp4Player.classList.toggle("hidden", !isMp4);
+      browserControls.classList.toggle("hidden", mode !== "browser");
+      bookmarksBar.classList.toggle("hidden", mode !== "browser");
+
+      if (mode === "browser") {
+        modeBadge.textContent = "وضع متصفح الروابط";
+      } else if (mode === "yt") {
+        modeBadge.textContent = "وضع يوتيوب";
+      } else {
+        modeBadge.textContent = "وضع MP4 مباشر";
+      }
+    }
+
+    function openCustomUrl(rawUrl) {
+      const url = normalizeUrl(rawUrl);
+      if (!url) return;
+
+      setMode("browser");
+      mp4Player.pause();
+      externalLink.href = url;
+      nowTitle.textContent = `الرابط: ${url}`;
+
+      const ytId = extractYouTubeId(url);
+      if (ytId) {
+        webFrame.src = `https://www.youtube.com/embed/${ytId}?rel=0`;
+        statusText.textContent = "تم تحويل رابط يوتيوب إلى وضع التضمين";
+      } else if (/\.mp4(\?.*)?$/i.test(url)) {
+        setMode("mp4");
+        mp4Player.src = url;
+        mp4Player.load();
+        statusText.textContent = "تم تحميل ملف MP4 المباشر";
+      } else {
+        webFrame.src = url;
+        statusText.textContent = "محاولة فتح الرابط داخل الإطار (بعض المواقع تمنع العرض داخل الإطارات)";
+      }
+    }
+
+    function playPreset(index, autoplay = true) {
+      const item = PRESET_ITEMS[index];
+      if (!item) return;
+      selectedPreset = index;
+      nowTitle.textContent = `العرض الحالي: ${item.title}`;
+
+      if (mode === "mp4") {
+        webFrame.src = "";
+        mp4Player.src = item.mp4Url;
+        mp4Player.load();
+        externalLink.href = item.mp4Url;
+        statusText.textContent = "جاري تحميل ملف MP4 المباشر...";
+        if (autoplay) {
+          mp4Player.play().then(() => {
+            statusText.textContent = "المقطع يعمل الآن";
+          }).catch(() => {
+            statusText.textContent = "اضغط زر التشغيل داخل المشغّل أو افتحه خارجياً";
+          });
+        }
+      } else {
+        setMode("yt");
+        mp4Player.pause();
+        const params = autoplay ? "?autoplay=1&rel=0" : "?rel=0";
+        webFrame.src = `https://www.youtube.com/embed/${item.youtubeId}${params}`;
+        externalLink.href = `https://www.youtube.com/watch?v=${item.youtubeId}`;
+        statusText.textContent = "تم تحميل مقطع يوتيوب";
+      }
+
+      renderPresets();
+    }
+
+    function renderPresets() {
+      itemsGrid.innerHTML = "";
+      PRESET_ITEMS.forEach((item, idx) => {
+        const card = document.createElement("article");
+        card.className = `card${idx === selectedPreset ? " selected" : ""}`;
+
+        const thumb = document.createElement("div");
+        thumb.className = "thumb";
+        const label = document.createElement("div");
+        label.className = "thumb-label";
+        label.textContent = item.title;
+        thumb.appendChild(label);
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const name = document.createElement("h3");
+        name.className = "card-name";
+        name.textContent = item.title;
+
+        const desc = document.createElement("p");
+        desc.className = "card-desc";
+        desc.textContent = item.category;
+
+        const btn = document.createElement("button");
+        btn.className = "card-btn";
+        btn.type = "button";
+        btn.textContent = idx === selectedPreset ? "▶ قيد العرض" : "▶ تشغيل المقطع";
+        btn.addEventListener("click", () => playPreset(idx, true));
+
+        body.append(name, desc, btn);
+        card.append(thumb, body);
+        itemsGrid.appendChild(card);
+      });
+    }
+
+    goBtn.addEventListener("click", () => openCustomUrl(urlInput.value));
+    urlInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") openCustomUrl(urlInput.value);
+    });
+
+    saveBookmarkBtn.addEventListener("click", () => {
+      const url = normalizeUrl(urlInput.value);
+      if (!url) return;
+      const list = getBookmarks();
+      let label = url;
+      try {
+        label = new URL(url).hostname.replace(/^www\./, "");
+      } catch {}
+      list.push({ name: label, url });
+      saveBookmarks(list);
+      renderBookmarks();
+      statusText.textContent = `تم حفظ ${label} في قائمة الروابط السريعة`;
+    });
+
+    btnBrowserMode.addEventListener("click", () => setMode("browser"));
+    btnYtMode.addEventListener("click", () => {
+      setMode("yt");
+      playPreset(selectedPreset, true);
+    });
+    btnMp4Mode.addEventListener("click", () => {
+      setMode("mp4");
+      playPreset(selectedPreset, true);
+    });
+
+    mp4Player.addEventListener("playing", () => {
+      statusText.textContent = "المقطع يعمل الآن";
+    });
+
+    renderBookmarks();
+    renderPresets();
+    setMode("browser");
+  </script>
+</body>
+</html>
