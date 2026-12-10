@@ -183,8 +183,23 @@
       font-family: system-ui, -apple-system, sans-serif;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
+    }
+
+    .ext-link {
+      color: var(--text);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.8rem;
+    }
+
+    .ext-link:hover {
+      border-color: var(--gold);
     }
 
     .cards {
@@ -285,15 +300,11 @@
   <div class="wrap">
     <header class="hero">
       <div class="logo-frame">
-        <!-- ارفع صورة الشعار باسم elt-logo.jpg في نفس مجلد index.html -->
         <img
-          <img
           src="https://cdn.discordapp.com/attachments/1580577057354551328/1580601657262088422/image.png?ex=6b1c1181&is=6b1ac001&hm=822db95a82524ab47d7ad4245b45227d32d569f2aa8f1a7b4b26c721340ae732&"
           alt="Elt Logo"
           onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: 'Elt', style: 'font-size:1.8rem;font-weight:700;' }))"
         />
-
-
       </div>
 
       <div>
@@ -317,158 +328,4 @@
       <div class="screen-box">
         <iframe
           id="ytFrame"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
-        <video
-          id="mp4Player"
-          class="hidden"
-          controls
-          playsinline
-          preload="metadata"
-        ></video>
-      </div>
-
-      <div class="stage-note">
-        <span id="statusText">جاهز للتشغيل داخل سيرفر Elt</span>
-        <span>إذا لم يفتح يوتيوب داخل النشاط اضغط "مشغّل MP4 مباشر"</span>
-      </div>
-    </section>
-
-    <section id="itemsGrid" class="cards"></section>
-  </div>
-
-  <script>
-    const ITEMS = [
-      {
-        title: "Lofi Classical & Ambient Session",
-        category: "Elt Lounge • YouTube",
-        youtubeId: "jfKfPfyJRdk",
-        mp4Url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
-      },
-      {
-        title: "Cinematic Night Drive",
-        category: "Elt Night • YouTube",
-        youtubeId: "5qap5aO4i9A",
-        mp4Url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscape.mp4"
-      },
-      {
-        title: "Tears of Steel Short",
-        category: "Elt Cinema • Sci-Fi",
-        youtubeId: "R6MlUcm9T8Y",
-        mp4Url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"
-      },
-      {
-        title: "Big Buck Bunny Clip",
-        category: "Elt Theatre • Animation",
-        youtubeId: "aqz-KE-bpKQ",
-        mp4Url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
-      }
-    ];
-
-    let currentMode = "yt"; // "yt" أو "mp4"
-    let selectedIdx = 0;
-
-    const ytFrame = document.getElementById("ytFrame");
-    const mp4Player = document.getElementById("mp4Player");
-    const btnYtMode = document.getElementById("btnYtMode");
-    const btnMp4Mode = document.getElementById("btnMp4Mode");
-    const nowTitle = document.getElementById("nowTitle");
-    const modeBadge = document.getElementById("modeBadge");
-    const statusText = document.getElementById("statusText");
-    const itemsGrid = document.getElementById("itemsGrid");
-
-    function applyModeUI() {
-      const isYt = currentMode === "yt";
-      btnYtMode.classList.toggle("active", isYt);
-      btnMp4Mode.classList.toggle("active", !isYt);
-      ytFrame.classList.toggle("hidden", !isYt);
-      mp4Player.classList.toggle("hidden", isYt);
-      modeBadge.textContent = isYt ? "وضع يوتيوب" : "وضع MP4 مباشر";
-    }
-
-    function loadItem(index, autoplay = false) {
-      const item = ITEMS[index];
-      if (!item) return;
-      selectedIdx = index;
-      nowTitle.textContent = `العرض الحالي: ${item.title}`;
-
-      if (currentMode === "yt") {
-        mp4Player.pause();
-        const params = autoplay ? "?autoplay=1&rel=0" : "?rel=0";
-        ytFrame.src = `https://www.youtube.com/embed/${item.youtubeId}${params}`;
-        statusText.textContent = "تم تحميل رابط يوتيوب في المشغّل";
-      } else {
-        ytFrame.src = "";
-        mp4Player.src = item.mp4Url;
-        mp4Player.load();
-        statusText.textContent = "جاري تحميل ملف MP4 المباشر...";
-        if (autoplay) {
-          mp4Player.play().then(() => {
-            statusText.textContent = "المقطع يعمل الآن";
-          }).catch(() => {
-            statusText.textContent = "اضغط زر التشغيل داخل المشغّل";
-          });
-        }
-      }
-
-      renderGrid();
-    }
-
-    function renderGrid() {
-      itemsGrid.innerHTML = "";
-      ITEMS.forEach((item, idx) => {
-        const card = document.createElement("article");
-        card.className = `card${idx === selectedIdx ? " selected" : ""}`;
-
-        const thumb = document.createElement("div");
-        thumb.className = "thumb";
-        const label = document.createElement("div");
-        label.className = "thumb-label";
-        label.textContent = item.title;
-        thumb.appendChild(label);
-
-        const body = document.createElement("div");
-        body.className = "card-body";
-
-        const name = document.createElement("h3");
-        name.className = "card-name";
-        name.textContent = item.title;
-
-        const desc = document.createElement("p");
-        desc.className = "card-desc";
-        desc.textContent = item.category;
-
-        const btn = document.createElement("button");
-        btn.className = "card-btn";
-        btn.type = "button";
-        btn.textContent = idx === selectedIdx ? "▶ قيد العرض" : "▶ تشغيل المقطع";
-        btn.addEventListener("click", () => loadItem(idx, true));
-
-        body.append(name, desc, btn);
-        card.append(thumb, body);
-        itemsGrid.appendChild(card);
-      });
-    }
-
-    btnYtMode.addEventListener("click", () => {
-      currentMode = "yt";
-      applyModeUI();
-      loadItem(selectedIdx, true);
-    });
-
-    btnMp4Mode.addEventListener("click", () => {
-      currentMode = "mp4";
-      applyModeUI();
-      loadItem(selectedIdx, true);
-    });
-
-    mp4Player.addEventListener("playing", () => {
-      statusText.textContent = "المقطع يعمل الآن";
-    });
-
-    applyModeUI();
-    loadItem(0, false);
-  </script>
-</body>
-</html>
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in
