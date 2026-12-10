@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elt Chess Rooms — STAY WITH US</title>
+  <title>Elt Activity Lab — STAY WITH US</title>
   <style>
     * {
       box-sizing: border-box;
@@ -20,7 +20,7 @@
     }
 
     .wrap {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -74,201 +74,161 @@
       margin-top: 2px;
     }
 
-    .controls-top,
-    .room-bar {
+    .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      align-items: center;
-    }
-
-    .room-bar {
-      background: #10131a;
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      border-radius: 16px;
-      padding: 12px 16px;
       margin-bottom: 16px;
-      justify-content: space-between;
     }
 
-    input,
-    select,
-    button {
-      padding: 8px 12px;
+    .tab-btn {
+      padding: 9px 14px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #171b24;
+      background: #141822;
       color: #f5f5f7;
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.85rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    input {
-      cursor: text;
-      min-width: 150px;
-    }
-
-    button.main {
-      background: #f5f5f7;
-      color: #07080a;
-    }
-
-    button.gold {
+    .tab-btn.active {
       background: #d4af37;
       color: #07080a;
       border-color: #d4af37;
     }
 
-    button:hover,
-    select:hover,
-    input:focus {
-      border-color: #d4af37;
-      outline: none;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(300px, 520px) 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    .panel {
+    .card {
       background: #10131a;
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 16px;
-      padding: 16px;
+      padding: 18px;
     }
 
-    .status-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-      font-size: 0.86rem;
+    .hidden {
+      display: none !important;
     }
 
-    .pill {
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: #171b24;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+    .btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #1a1f2b;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .pill.gold {
-      color: #d4af37;
-      border-color: rgba(212, 175, 55, 0.45);
+    .btn.light {
+      background: #f5f5f7;
+      color: #07080a;
     }
 
-    .board-wrap {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 2px solid rgba(212, 175, 55, 0.35);
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      grid-template-rows: repeat(8, 1fr);
-      user-select: none;
-    }
-
-    .sq {
+    .reflex-box {
+      height: 250px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
-      font-size: clamp(1.4rem, 4.4vw, 2.5rem);
+      text-align: center;
+      padding: 16px;
+      font-size: 1.35rem;
+      font-weight: 700;
       cursor: pointer;
-      position: relative;
+      user-select: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 12px;
     }
 
-    .sq.light {
-      background: #d8dce3;
-      color: #111318;
+    .reflex-wait {
+      background: #2a1215;
+      color: #fca5a5;
     }
 
-    .sq.dark {
-      background: #1d222d;
+    .reflex-go {
+      background: #0f291e;
+      color: #86efac;
+    }
+
+    .reflex-idle {
+      background: #151923;
       color: #f5f5f7;
     }
 
-    .sq.selected {
-      outline: 3px solid #d4af37;
-      outline-offset: -3px;
-      background: #3b465e;
-      color: #fff;
+    .wheel-out {
+      min-height: 120px;
+      border-radius: 14px;
+      background: #151923;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 18px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #d4af37;
+      margin-bottom: 12px;
     }
 
-    .sq.last-move {
-      box-shadow: inset 0 0 0 3px rgba(212, 175, 55, 0.55);
-    }
-
-    .sq.in-check {
-      background: #7f1d1d !important;
-      color: #fff !important;
-    }
-
-    .sq.valid::after {
-      content: "";
-      width: 28%;
-      height: 28%;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.72);
-    }
-
-    .sq.valid.capture::after {
-      width: 82%;
-      height: 82%;
-      background: transparent;
-      border: 3px solid rgba(239, 68, 68, 0.85);
-    }
-
-    .side-box {
+    .duel-area {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
     }
 
-    .section-title {
-      font-size: 0.95rem;
+    .big-tap {
+      width: 190px;
+      height: 190px;
+      border-radius: 999px;
+      border: 2px solid #d4af37;
+      background: #171c28;
+      color: #fff;
+      font-size: 1.15rem;
       font-weight: 700;
-      margin-bottom: 8px;
-      color: #d4af37;
+      cursor: pointer;
     }
 
-    .captured-row {
-      min-height: 36px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: #171b24;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 1.2rem;
-      letter-spacing: 2px;
+    .board-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
 
-    .moves-list {
-      max-height: 220px;
-      overflow-y: auto;
-      padding: 10px;
+    .board-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
       border-radius: 10px;
-      background: #171b24;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #151923;
+      color: #fff;
+      font-size: 0.88rem;
+    }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .note-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #151923;
       border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.88rem;
+    }
+
+    .meta {
       font-size: 0.84rem;
-      line-height: 1.7;
-      color: #d1d5db;
-    }
-
-    .note {
-      font-size: 0.8rem;
       color: #9ca3af;
-      line-height: 1.55;
-    }
-
-    @media (max-width: 860px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
   </style>
 </head>
@@ -278,588 +238,227 @@
       <div class="brand">
         <div class="badge">Elt</div>
         <div>
-          <div class="title">Elt Chess</div>
+          <div class="title">Elt Lab</div>
           <div class="sub">STAY WITH US</div>
           <div class="quote">Cold water feels warm when your hands are freezing.</div>
         </div>
       </div>
-
-      <div class="controls-top">
-        <select id="modeSelect">
-          <option value="room">غرفة دعوة (لاعبان)</option>
-          <option value="ai-med">ضد البوت (متوسط)</option>
-          <option value="ai-easy">ضد البوت (سهل)</option>
-          <option value="pvp">لاعبان على نفس الجهاز</option>
-        </select>
-
-        <select id="sideSelect">
-          <option value="w">تلعب بالأبيض ♔</option>
-          <option value="b">تلعب بالأسود ♚</option>
-        </select>
-
-        <button id="undoBtn" type="button">تراجع</button>
-        <button id="newGameBtn" class="main" type="button">جولة جديدة</button>
-      </div>
     </header>
 
-    <section class="room-bar">
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-        <button id="createRoomBtn" class="gold" type="button">إنشاء غرفة دعوة</button>
-        <input id="roomCodeInput" type="text" placeholder="كود الغرفة (مثال: ELT-482)" />
-        <button id="joinRoomBtn" type="button">انضمام للغرفة</button>
-        <button id="copyInviteBtn" type="button">نسخ الدعوة</button>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="reflex" type="button">1. تحدي رد الفعل</button>
+      <button class="tab-btn" data-tab="wheel" type="button">2. عجلة Elt</button>
+      <button class="tab-btn" data-tab="duel" type="button">3. نقر 10 ثوانٍ</button>
+      <button class="tab-btn" data-tab="board" type="button">4. لوحة أفكار الروم</button>
+    </nav>
+
+    <!-- 1. Reflex -->
+    <section id="tab-reflex" class="card">
+      <div id="reflexBox" class="reflex-box reflex-idle">اضغط هنا لبدء اختبار رد الفعل</div>
+      <div class="meta">
+        <span id="reflexResult">آخر نتيجة: —</span>
+        <span id="reflexBest">أسرع استجابة: —</span>
       </div>
-      <span id="roomStatusPill" class="pill">الغرفة: غير متصل</span>
     </section>
 
-    <div class="layout">
-      <section class="panel">
-        <div class="status-bar">
-          <span id="turnPill" class="pill gold">الدور: الأبيض ♔</span>
-          <span id="statePill" class="pill">الحالة: جاري اللعب</span>
+    <!-- 2. Wheel -->
+    <section id="tab-wheel" class="card hidden">
+      <div id="wheelOut" class="wheel-out">اضغط "لف العجلة" لاختيار تحدٍ أو فكرة للروم</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="spinBtn" class="btn light" type="button">لف العجلة</button>
+      </div>
+    </section>
+
+    <!-- 3. 10s Click Duel -->
+    <section id="tab-duel" class="card hidden">
+      <div class="duel-area">
+        <div class="meta" style="width:100%;max-width:420px;">
+          <span id="duelTimer">الوقت المتبقي: 10.0s</span>
+          <span id="duelCount">النقرات: 0</span>
+          <span id="duelBest">الأعلى: 0</span>
         </div>
-        <div id="board" class="board-wrap"></div>
-      </section>
+        <button id="tapBtn" class="big-tap" type="button">اضغط هنا!</button>
+        <button id="resetDuelBtn" class="btn" type="button">إعادة الجولة</button>
+      </div>
+    </section>
 
-      <aside class="side-box">
-        <section class="panel">
-          <div class="section-title">القطع المأسورة</div>
-          <div style="font-size:0.8rem;color:#9ca3af;margin-bottom:4px;">أسرها الأبيض:</div>
-          <div id="capByWhite" class="captured-row">—</div>
-          <div style="font-size:0.8rem;color:#9ca3af;margin:8px 0 4px;">أسرها الأسود:</div>
-          <div id="capByBlack" class="captured-row">—</div>
-        </section>
-
-        <section class="panel">
-          <div class="section-title">سجل الحركات</div>
-          <div id="movesBox" class="moves-list">ابدأ أول حركة على الرقعة.</div>
-        </section>
-
-        <section class="panel note">
-          <div class="section-title">نظام الدعوات للروم</div>
-          1. اضغط <strong>إنشاء غرفة دعوة</strong> ثم انسخ الكود أو الرابط وأرسله لصديقك في الروم.<br />
-          2. صديقك يضع الكود في الخانة ويضغط <strong>انضمام للغرفة</strong>.<br />
-          3. ملاحظة: الاستضافة الثابتة على GitHub Pages لا تملك سيرفر مزامنة خارجي خاص؛ المزامنة الفورية تعمل داخل نفس المتصفح عبر BroadcastChannel، أما المزامنة بين جهازين مختلفين عبر الإنترنت فتحتاج سيرفر/خدمة اتصال خارجية قد يقيّدها إطار النشاط في Discord.
-        </section>
-      </aside>
-    </div>
+    <!-- 4. Room Board -->
+    <section id="tab-board" class="card hidden">
+      <div class="board-row">
+        <input id="noteInput" class="board-input" type="text" placeholder="اكتب فكرة أو تحدٍ أو سؤال للروم..." />
+        <button id="addNoteBtn" class="btn light" type="button">إضافة</button>
+        <button id="clearNotesBtn" class="btn" type="button">مسح الكل</button>
+      </div>
+      <div id="notesList" class="notes-list"></div>
+    </section>
   </div>
 
   <script>
     (function () {
-      const GLYPHS = {
-        wK: "♔", wQ: "♕", wR: "♖", wB: "♗", wN: "♘", wP: "♙",
-        bK: "♚", bQ: "♛", bR: "♜", bB: "♝", bN: "♞", bP: "♟"
+      // Tabs
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const sections = {
+        reflex: document.getElementById("tab-reflex"),
+        wheel: document.getElementById("tab-wheel"),
+        duel: document.getElementById("tab-duel"),
+        board: document.getElementById("tab-board")
       };
-      const VALUES = { P: 100, N: 320, B: 330, R: 500, Q: 900, K: 20000 };
-      const COLS = ["a", "b", "c", "d", "e", "f", "g", "h"];
 
-      const boardEl = document.getElementById("board");
-      const turnPill = document.getElementById("turnPill");
-      const statePill = document.getElementById("statePill");
-      const roomStatusPill = document.getElementById("roomStatusPill");
-      const capByWhiteEl = document.getElementById("capByWhite");
-      const capByBlackEl = document.getElementById("capByBlack");
-      const movesBoxEl = document.getElementById("movesBox");
-      const modeSelect = document.getElementById("modeSelect");
-      const sideSelect = document.getElementById("sideSelect");
-      const roomCodeInput = document.getElementById("roomCodeInput");
-      const createRoomBtn = document.getElementById("createRoomBtn");
-      const joinRoomBtn = document.getElementById("joinRoomBtn");
-      const copyInviteBtn = document.getElementById("copyInviteBtn");
-      const undoBtn = document.getElementById("undoBtn");
-      const newGameBtn = document.getElementById("newGameBtn");
-
-      let state = null;
-      let history = [];
-      let selected = null;
-      let legalMoves = [];
-      let aiTimer = null;
-      let activeRoom = "";
-      let channel = null;
-      const clientId = "elt_" + Math.random().toString(36).slice(2, 8);
-
-      function initBoard() {
-        const b = Array.from({ length: 8 }, () => Array(8).fill(null));
-        const back = ["R", "N", "B", "Q", "K", "B", "N", "R"];
-        for (let c = 0; c < 8; c++) {
-          b[0][c] = "b" + back[c];
-          b[1][c] = "bP";
-          b[6][c] = "wP";
-          b[7][c] = "w" + back[c];
-        }
-        return {
-          board: b,
-          turn: "w",
-          castling: { wK: true, wQ: true, bK: true, bQ: true },
-          capturedW: [],
-          capturedB: [],
-          moves: [],
-          lastMove: null,
-          over: false,
-          statusText: "جاري اللعب"
-        };
-      }
-
-      function cloneState(s) {
-        return {
-          board: s.board.map(row => row.slice()),
-          turn: s.turn,
-          castling: { ...s.castling },
-          capturedW: s.capturedW.slice(),
-          capturedB: s.capturedB.slice(),
-          moves: s.moves.slice(),
-          lastMove: s.lastMove ? { ...s.lastMove } : null,
-          over: s.over,
-          statusText: s.statusText
-        };
-      }
-
-      function inBounds(r, c) {
-        return r >= 0 && r < 8 && c >= 0 && c < 8;
-      }
-
-      function colorOf(piece) {
-        return piece ? piece[0] : null;
-      }
-
-      function typeOf(piece) {
-        return piece ? piece[1] : null;
-      }
-
-      function enemyOf(col) {
-        return col === "w" ? "b" : "w";
-      }
-
-      function findKing(board, col) {
-        for (let r = 0; r < 8; r++) {
-          for (let c = 0; c < 8; c++) {
-            if (board[r][c] === col + "K") return { r, c };
-          }
-        }
-        return null;
-      }
-
-      function isSquareAttacked(board, r, c, byCol) {
-        const pDir = byCol === "w" ? 1 : -1;
-        for (const dc of [-1, 1]) {
-          const pr = r + pDir, pc = c + dc;
-          if (inBounds(pr, pc) && board[pr][pc] === byCol + "P") return true;
-        }
-        const nSteps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
-        for (const [dr, dc] of nSteps) {
-          const nr = r + dr, nc = c + dc;
-          if (inBounds(nr, nc) && board[nr][nc] === byCol + "N") return true;
-        }
-        for (let dr = -1; dr <= 1; dr++) {
-          for (let dc = -1; dc <= 1; dc++) {
-            if (!dr && !dc) continue;
-            const kr = r + dr, kc = c + dc;
-            if (inBounds(kr, kc) && board[kr][kc] === byCol + "K") return true;
-          }
-        }
-        const ortho = [[-1,0],[1,0],[0,-1],[0,1]];
-        for (const [dr, dc] of ortho) {
-          let nr = r + dr, nc = c + dc;
-          while (inBounds(nr, nc)) {
-            const p = board[nr][nc];
-            if (p) {
-              if (colorOf(p) === byCol && (typeOf(p) === "R" || typeOf(p) === "Q")) return true;
-              break;
-            }
-            nr += dr; nc += dc;
-          }
-        }
-        const diag = [[-1,-1],[-1,1],[1,-1],[1,1]];
-        for (const [dr, dc] of diag) {
-          let nr = r + dr, nc = c + dc;
-          while (inBounds(nr, nc)) {
-            const p = board[nr][nc];
-            if (p) {
-              if (colorOf(p) === byCol && (typeOf(p) === "B" || typeOf(p) === "Q")) return true;
-              break;
-            }
-            nr += dr; nc += dc;
-          }
-        }
-        return false;
-      }
-
-      function isInCheck(board, col) {
-        const k = findKing(board, col);
-        if (!k) return false;
-        return isSquareAttacked(board, k.r, k.c, enemyOf(col));
-      }
-
-      function pseudoMovesFor(s, r, c) {
-        const piece = s.board[r][c];
-        if (!piece) return [];
-        const col = colorOf(piece);
-        const t = typeOf(piece);
-        const list = [];
-
-        if (t === "P") {
-          const dir = col === "w" ? -1 : 1;
-          const startRow = col === "w" ? 6 : 1;
-          if (inBounds(r + dir, c) && !s.board[r + dir][c]) {
-            list.push({ r: r + dir, c });
-            if (r === startRow && !s.board[r + dir * 2][c]) {
-              list.push({ r: r + dir * 2, c });
-            }
-          }
-          for (const dc of [-1, 1]) {
-            const nr = r + dir, nc = c + dc;
-            if (inBounds(nr, nc) && s.board[nr][nc] && colorOf(s.board[nr][nc]) !== col) {
-              list.push({ r: nr, c: nc });
-            }
-          }
-        } else if (t === "N") {
-          const steps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
-          for (const [dr, dc] of steps) {
-            const nr = r + dr, nc = c + dc;
-            if (inBounds(nr, nc) && colorOf(s.board[nr][nc]) !== col) list.push({ r: nr, c: nc });
-          }
-        } else if (t === "K") {
-          for (let dr = -1; dr <= 1; dr++) {
-            for (let dc = -1; dc <= 1; dc++) {
-              if (!dr && !dc) continue;
-              const nr = r + dr, nc = c + dc;
-              if (inBounds(nr, nc) && colorOf(s.board[nr][nc]) !== col) list.push({ r: nr, c: nc });
-            }
-          }
-          const homeR = col === "w" ? 7 : 0;
-          if (r === homeR && c === 4 && !isInCheck(s.board, col)) {
-            if (s.castling[col + "K"] && !s.board[homeR][5] && !s.board[homeR][6] && s.board[homeR][7] === col + "R") {
-              if (!isSquareAttacked(s.board, homeR, 5, enemyOf(col)) && !isSquareAttacked(s.board, homeR, 6, enemyOf(col))) {
-                list.push({ r: homeR, c: 6, castle: "K" });
-              }
-            }
-            if (s.castling[col + "Q"] && !s.board[homeR][3] && !s.board[homeR][2] && !s.board[homeR][1] && s.board[homeR][0] === col + "R") {
-              if (!isSquareAttacked(s.board, homeR, 3, enemyOf(col)) && !isSquareAttacked(s.board, homeR, 2, enemyOf(col))) {
-                list.push({ r: homeR, c: 2, castle: "Q" });
-              }
-            }
-          }
-        } else {
-          const dirs = [];
-          if (t === "R" || t === "Q") dirs.push([-1,0],[1,0],[0,-1],[0,1]);
-          if (t === "B" || t === "Q") dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
-          for (const [dr, dc] of dirs) {
-            let nr = r + dr, nc = c + dc;
-            while (inBounds(nr, nc)) {
-              const target = s.board[nr][nc];
-              if (!target) list.push({ r: nr, c: nc });
-              else {
-                if (colorOf(target) !== col) list.push({ r: nr, c: nc });
-                break;
-              }
-              nr += dr; nc += dc;
-            }
-          }
-        }
-        return list;
-      }
-
-      function applyMovePure(s, fr, fc, tr, tc, castle) {
-        const next = cloneState(s);
-        const piece = next.board[fr][fc];
-        const col = colorOf(piece);
-        const t = typeOf(piece);
-        const target = next.board[tr][tc];
-
-        if (target) {
-          if (col === "w") next.capturedW.push(target);
-          else next.capturedB.push(target);
-        }
-
-        next.board[tr][tc] = piece;
-        next.board[fr][fc] = null;
-
-        if (castle === "K") {
-          next.board[tr][5] = next.board[tr][7];
-          next.board[tr][7] = null;
-        } else if (castle === "Q") {
-          next.board[tr][3] = next.board[tr][0];
-          next.board[tr][0] = null;
-        }
-
-        if (t === "P" && (tr === 0 || tr === 7)) next.board[tr][tc] = col + "Q";
-
-        if (t === "K") {
-          next.castling[col + "K"] = false;
-          next.castling[col + "Q"] = false;
-        }
-        if ((fr === 7 && fc === 7) || (tr === 7 && tc === 7)) next.castling.wK = false;
-        if ((fr === 7 && fc === 0) || (tr === 7 && tc === 0)) next.castling.wQ = false;
-        if ((fr === 0 && fc === 7) || (tr === 0 && tc === 7)) next.castling.bK = false;
-        if ((fr === 0 && fc === 0) || (tr === 0 && tc === 0)) next.castling.bQ = false;
-
-        const label = `${GLYPHS[piece] || ""} ${COLS[fc]}${8 - fr}→${COLS[tc]}${8 - tr}${target ? "×" : ""}`;
-        next.moves.push(label);
-        next.lastMove = { fr, fc, tr, tc };
-        next.turn = enemyOf(col);
-
-        const opp = next.turn;
-        const oppHasMove = allLegalMovesForSide(next, opp).length > 0;
-        const oppInCheck = isInCheck(next.board, opp);
-
-        if (!oppHasMove) {
-          next.over = true;
-          next.statusText = oppInCheck
-            ? (opp === "w" ? "كش مات! فاز الأسود" : "كش مات! فاز الأبيض")
-            : "تعادل (Stalemate)";
-        } else {
-          next.statusText = oppInCheck ? "كش ملك!" : "جاري اللعب";
-        }
-        return next;
-      }
-
-      function legalMovesFor(s, r, c) {
-        const piece = s.board[r][c];
-        if (!piece) return [];
-        const col = colorOf(piece);
-        return pseudoMovesFor(s, r, c).filter(m => {
-          const test = applyMovePure(s, r, c, m.r, m.c, m.castle);
-          return !isInCheck(test.board, col);
-        });
-      }
-
-      function allLegalMovesForSide(s, col) {
-        const all = [];
-        for (let r = 0; r < 8; r++) {
-          for (let c = 0; c < 8; c++) {
-            if (colorOf(s.board[r][c]) === col) {
-              for (const m of legalMovesFor(s, r, c)) {
-                all.push({ fr: r, fc: c, tr: m.r, tc: m.c, castle: m.castle });
-              }
-            }
-          }
-        }
-        return all;
-      }
-
-      function evaluateBoard(s, aiCol) {
-        let sum = 0;
-        for (let r = 0; r < 8; r++) {
-          for (let c = 0; c < 8; c++) {
-            const p = s.board[r][c];
-            if (!p) continue;
-            const v = VALUES[typeOf(p)] || 0;
-            sum += colorOf(p) === aiCol ? v : -v;
-          }
-        }
-        return sum;
-      }
-
-      function chooseAiMove(s, aiCol, level) {
-        const moves = allLegalMovesForSide(s, aiCol);
-        if (!moves.length) return null;
-        if (level === "ai-easy") return moves[Math.floor(Math.random() * moves.length)];
-        let bestScore = -Infinity;
-        let bestList = [];
-        for (const m of moves) {
-          const next = applyMovePure(s, m.fr, m.fc, m.tr, m.tc, m.castle);
-          const sc = evaluateBoard(next, aiCol) + Math.random() * 14;
-          if (sc > bestScore) {
-            bestScore = sc;
-            bestList = [m];
-          } else if (sc === bestScore) {
-            bestList.push(m);
-          }
-        }
-        return bestList[Math.floor(Math.random() * bestList.length)];
-      }
-
-      function connectRoom(code) {
-        const clean = String(code || "").trim().toUpperCase();
-        if (!clean) return;
-        activeRoom = clean;
-        roomCodeInput.value = clean;
-        modeSelect.value = "room";
-
-        if (channel) {
-          try { channel.close(); } catch {}
-        }
-
-        if ("BroadcastChannel" in window) {
-          channel = new BroadcastChannel("elt_chess_" + clean);
-          channel.onmessage = function (ev) {
-            const msg = ev.data;
-            if (!msg || msg.sender === clientId) return;
-            if (msg.type === "state_sync" && msg.state) {
-              state = cloneState(msg.state);
-              selected = null;
-              legalMoves = [];
-              render();
-            }
-          };
-          channel.postMessage({ type: "request_sync", sender: clientId });
-        }
-
-        roomStatusPill.textContent = "الغرفة: " + clean;
-        roomStatusPill.className = "pill gold";
-      }
-
-      function broadcastState() {
-        if (modeSelect.value === "room" && channel && activeRoom) {
-          channel.postMessage({
-            type: "state_sync",
-            sender: clientId,
-            state: cloneState(state)
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab");
+          tabBtns.forEach(b => b.classList.toggle("active", b === btn));
+          Object.keys(sections).forEach(k => {
+            sections[k].classList.toggle("hidden", k !== target);
           });
+        });
+      });
+
+      // 1. Reflex
+      const reflexBox = document.getElementById("reflexBox");
+      const reflexResult = document.getElementById("reflexResult");
+      const reflexBest = document.getElementById("reflexBest");
+      let rState = "idle"; // idle | waiting | go
+      let rTimer = null;
+      let goTime = 0;
+      let bestMs = null;
+
+      reflexBox.addEventListener("click", () => {
+        if (rState === "idle") {
+          rState = "waiting";
+          reflexBox.className = "reflex-box reflex-wait";
+          reflexBox.textContent = "انتظر اللون الأخضر... لا تضغط الآن";
+          clearTimeout(rTimer);
+          rTimer = setTimeout(() => {
+            rState = "go";
+            goTime = performance.now();
+            reflexBox.className = "reflex-box reflex-go";
+            reflexBox.textContent = "اضغط الآن بأسرع ما يمكن!";
+          }, 1200 + Math.random() * 2400);
+        } else if (rState === "waiting") {
+          clearTimeout(rTimer);
+          rState = "idle";
+          reflexBox.className = "reflex-box reflex-idle";
+          reflexBox.textContent = "ضغطت بدري! اضغط للمحاولة من جديد";
+        } else if (rState === "go") {
+          const ms = Math.round(performance.now() - goTime);
+          reflexResult.textContent = `آخر نتيجة: ${ms} ms`;
+          if (bestMs === null || ms < bestMs) {
+            bestMs = ms;
+            reflexBest.textContent = `أسرع استجابة: ${bestMs} ms`;
+          }
+          rState = "idle";
+          reflexBox.className = "reflex-box reflex-idle";
+          reflexBox.textContent = `${ms} ms — اضغط لإعادة الاختبار`;
         }
+      });
+
+      // 2. Wheel
+      const spinBtn = document.getElementById("spinBtn");
+      const wheelOut = document.getElementById("wheelOut");
+      const wheelOptions = [
+        "تحدي أسرع رد فعل في الروم",
+        "نقاش سريع: أفضل لعبة جماعية حالياً",
+        "جولة شطرنج سريعة أو تحدي 10 ثوانٍ",
+        "سؤال عشوائي لكل شخص في الروم",
+        "اختيار فكرة جديدة لإضافتها للنشاط",
+        "استراحة قصيرة مع مشروب أو شاي"
+      ];
+
+      spinBtn.addEventListener("click", () => {
+        spinBtn.disabled = true;
+        let ticks = 0;
+        const iv = setInterval(() => {
+          ticks++;
+          wheelOut.textContent = wheelOptions[Math.floor(Math.random() * wheelOptions.length)];
+          if (ticks >= 10) {
+            clearInterval(iv);
+            spinBtn.disabled = false;
+          }
+        }, 75);
+      });
+
+      // 3. 10s Click Duel
+      const tapBtn = document.getElementById("tapBtn");
+      const resetDuelBtn = document.getElementById("resetDuelBtn");
+      const duelTimer = document.getElementById("duelTimer");
+      const duelCount = document.getElementById("duelCount");
+      const duelBest = document.getElementById("duelBest");
+      let taps = 0;
+      let left = 10;
+      let intervalId = null;
+      let activeDuel = false;
+      let topTaps = 0;
+
+      function resetDuel() {
+        clearInterval(intervalId);
+        taps = 0;
+        left = 10;
+        activeDuel = false;
+        duelTimer.textContent = "الوقت المتبقي: 10.0s";
+        duelCount.textContent = "النقرات: 0";
       }
 
-      function isAiTurn() {
-        const mode = modeSelect.value;
-        if (mode !== "ai-easy" && mode !== "ai-med") return false;
-        return state.turn !== sideSelect.value;
-      }
+      tapBtn.addEventListener("click", () => {
+        if (!activeDuel && left === 10) {
+          activeDuel = true;
+          const start = performance.now();
+          intervalId = setInterval(() => {
+            const elapsed = (performance.now() - start) / 1000;
+            left = Math.max(0, +(10 - elapsed).toFixed(1));
+            duelTimer.textContent = `الوقت المتبقي: ${left.toFixed(1)}s`;
+            if (left <= 0) {
+              clearInterval(intervalId);
+              activeDuel = false;
+              if (taps > topTaps) {
+                topTaps = taps;
+                duelBest.textContent = `الأعلى: ${topTaps}`;
+              }
+              duelTimer.textContent = "انتهى الوقت!";
+            }
+          }, 100);
+        }
+        if (left > 0) {
+          taps++;
+          duelCount.textContent = `النقرات: ${taps}`;
+        }
+      });
 
-      function scheduleAiIfNeeded() {
-        clearTimeout(aiTimer);
-        if (state.over || !isAiTurn()) return;
-        aiTimer = setTimeout(() => {
-          if (state.over || !isAiTurn()) return;
-          const move = chooseAiMove(state, state.turn, modeSelect.value);
-          if (!move) return;
-          history.push(cloneState(state));
-          state = applyMovePure(state, move.fr, move.fc, move.tr, move.tc, move.castle);
-          selected = null;
-          legalMoves = [];
-          render();
-          scheduleAiIfNeeded();
-        }, 280);
-      }
+      resetDuelBtn.addEventListener("click", resetDuel);
 
-      function onSquareClick(r, c) {
-        if (state.over || isAiTurn()) return;
+      // 4. Room Board
+      const noteInput = document.getElementById("noteInput");
+      const addNoteBtn = document.getElementById("addNoteBtn");
+      const clearNotesBtn = document.getElementById("clearNotesBtn");
+      const notesList = document.getElementById("notesList");
+      let notes = ["فكرة: إضافة وضع شطرنج سريع أو تحدي أسئلة للروم"];
 
-        const clickedPiece = state.board[r][c];
-        const moveMatch = legalMoves.find(m => m.r === r && m.c === c);
-
-        if (selected && moveMatch) {
-          history.push(cloneState(state));
-          state = applyMovePure(state, selected.r, selected.c, r, c, moveMatch.castle);
-          selected = null;
-          legalMoves = [];
-          render();
-          broadcastState();
-          scheduleAiIfNeeded();
+      function renderNotes() {
+        if (!notes.length) {
+          notesList.innerHTML = `<div class="note-item" style="color:#9ca3af;">لا توجد أفكار مضافة حالياً.</div>`;
           return;
         }
-
-        if (clickedPiece && colorOf(clickedPiece) === state.turn) {
-          selected = { r, c };
-          legalMoves = legalMovesFor(state, r, c);
-        } else {
-          selected = null;
-          legalMoves = [];
-        }
-        render();
+        notesList.innerHTML = notes.map(n => `<div class="note-item">• ${n}</div>`).join("");
       }
 
-      function render() {
-        boardEl.innerHTML = "";
-        const flip = sideSelect.value === "b";
-        const kingInCheck = isInCheck(state.board, state.turn) ? findKing(state.board, state.turn) : null;
-
-        for (let vr = 0; vr < 8; vr++) {
-          for (let vc = 0; vc < 8; vc++) {
-            const r = flip ? 7 - vr : vr;
-            const c = flip ? 7 - vc : vc;
-            const sq = document.createElement("div");
-            sq.className = "sq " + ((r + c) % 2 === 0 ? "light" : "dark");
-
-            if (selected && selected.r === r && selected.c === c) sq.classList.add("selected");
-            if (state.lastMove && ((state.lastMove.fr === r && state.lastMove.fc === c) || (state.lastMove.tr === r && state.lastMove.tc === c))) {
-              sq.classList.add("last-move");
-            }
-            if (kingInCheck && kingInCheck.r === r && kingInCheck.c === c) sq.classList.add("in-check");
-
-            const vm = legalMoves.find(m => m.r === r && m.c === c);
-            if (vm) {
-              sq.classList.add("valid");
-              if (state.board[r][c]) sq.classList.add("capture");
-            }
-
-            const piece = state.board[r][c];
-            if (piece) sq.textContent = GLYPHS[piece] || "";
-
-            sq.addEventListener("click", () => onSquareClick(r, c));
-            boardEl.appendChild(sq);
-          }
-        }
-
-        turnPill.textContent = "الدور: " + (state.turn === "w" ? "الأبيض ♔" : "الأسود ♚");
-        statePill.textContent = "الحالة: " + state.statusText;
-        capByWhiteEl.textContent = state.capturedW.length ? state.capturedW.map(p => GLYPHS[p]).join(" ") : "—";
-        capByBlackEl.textContent = state.capturedB.length ? state.capturedB.map(p => GLYPHS[p]).join(" ") : "—";
-
-        if (!state.moves.length) {
-          movesBoxEl.textContent = "ابدأ أول حركة على الرقعة.";
-        } else {
-          movesBoxEl.innerHTML = state.moves.map((m, idx) => `<div>${idx + 1}. ${m}</div>`).join("");
-          movesBoxEl.scrollTop = movesBoxEl.scrollHeight;
-        }
+      function addNote() {
+        const val = noteInput.value.trim();
+        if (!val) return;
+        notes.unshift(val);
+        noteInput.value = "";
+        renderNotes();
       }
 
-      function startNewGame(sync = true) {
-        clearTimeout(aiTimer);
-        state = initBoard();
-        history = [];
-        selected = null;
-        legalMoves = [];
-        render();
-        if (sync) broadcastState();
-        scheduleAiIfNeeded();
-      }
-
-      createRoomBtn.addEventListener("click", () => {
-        const code = "ELT-" + Math.floor(100 + Math.random() * 900);
-        connectRoom(code);
-        startNewGame(true);
+      addNoteBtn.addEventListener("click", addNote);
+      noteInput.addEventListener("keydown", e => {
+        if (e.key === "Enter") addNote();
+      });
+      clearNotesBtn.addEventListener("click", () => {
+        notes = [];
+        renderNotes();
       });
 
-      joinRoomBtn.addEventListener("click", () => {
-        if (!roomCodeInput.value.trim()) return;
-        connectRoom(roomCodeInput.value.trim());
-      });
-
-      copyInviteBtn.addEventListener("click", () => {
-        const code = roomCodeInput.value.trim().toUpperCase() || activeRoom;
-        if (!code) return;
-        const base = window.location.href.split("?")[0];
-        const inviteText = `كود غرفة شطرنج Elt: ${code}\n${base}?room=${encodeURIComponent(code)}`;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(inviteText).catch(() => {});
-        }
-        roomStatusPill.textContent = "تم نسخ الدعوة: " + code;
-      });
-
-      newGameBtn.addEventListener("click", () => startNewGame(true));
-      modeSelect.addEventListener("change", () => startNewGame(false));
-      sideSelect.addEventListener("change", () => render());
-
-      undoBtn.addEventListener("click", () => {
-        clearTimeout(aiTimer);
-        if (!history.length) return;
-        state = history.pop();
-        if ((modeSelect.value === "ai-easy" || modeSelect.value === "ai-med") && isAiTurn() && history.length) {
-          state = history.pop();
-        }
-        selected = null;
-        legalMoves = [];
-        render();
-        broadcastState();
-      });
-
-      const params = new URLSearchParams(window.location.search);
-      const urlRoom = params.get("room");
-      startNewGame(false);
-      if (urlRoom) {
-        connectRoom(urlRoom);
-      }
+      renderNotes();
     })();
   </script>
 </body>
