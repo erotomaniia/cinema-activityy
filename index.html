@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elt Activity Lab — STAY WITH US</title>
+  <title>Elt Arcade — STAY WITH US</title>
   <style>
     * {
       box-sizing: border-box;
@@ -16,7 +16,7 @@
       background: #07080a;
       color: #f5f5f7;
       min-height: 100vh;
-      padding: 18px;
+      padding: 16px;
     }
 
     .wrap {
@@ -34,7 +34,7 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 16px;
       padding: 14px 20px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .brand {
@@ -44,26 +44,26 @@
     }
 
     .badge {
-      width: 56px;
-      height: 56px;
+      width: 54px;
+      height: 54px;
       border-radius: 12px;
       border: 1px solid #d4af37;
       background: #181c26;
       display: grid;
       place-items: center;
       font-family: Georgia, serif;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
     }
 
     .title {
       font-family: Georgia, serif;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 700;
     }
 
     .sub {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       letter-spacing: 2px;
       color: #d4af37;
     }
@@ -74,17 +74,17 @@
       margin-top: 2px;
     }
 
-    .tabs {
+    .game-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .tab-btn {
+    .g-tab {
       padding: 9px 14px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       background: #141822;
       color: #f5f5f7;
       font-size: 0.85rem;
@@ -92,7 +92,7 @@
       cursor: pointer;
     }
 
-    .tab-btn.active {
+    .g-tab.active {
       background: #d4af37;
       color: #07080a;
       border-color: #d4af37;
@@ -102,128 +102,92 @@
       background: #10131a;
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
     }
 
-    .hidden {
-      display: none !important;
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #171c26;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.84rem;
+    }
+
+    .pill.gold {
+      color: #d4af37;
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .btn {
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #1a1f2b;
+      background: #191e29;
       color: #fff;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .btn.light {
+    .btn.main {
       background: #f5f5f7;
       color: #07080a;
     }
 
-    .reflex-box {
-      height: 250px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 16px;
-      font-size: 1.35rem;
+    canvas {
+      width: 100%;
+      height: 410px;
+      display: block;
+      border-radius: 12px;
+      background: #050609;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      touch-action: none;
+    }
+
+    .touch-pad {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pad-btn {
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #171c26;
+      color: #fff;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       user-select: none;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      margin-bottom: 12px;
     }
 
-    .reflex-wait {
-      background: #2a1215;
-      color: #fca5a5;
-    }
-
-    .reflex-go {
-      background: #0f291e;
-      color: #86efac;
-    }
-
-    .reflex-idle {
-      background: #151923;
-      color: #f5f5f7;
-    }
-
-    .wheel-out {
-      min-height: 120px;
-      border-radius: 14px;
-      background: #151923;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 18px;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #d4af37;
-      margin-bottom: 12px;
-    }
-
-    .duel-area {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 0;
-    }
-
-    .big-tap {
-      width: 190px;
-      height: 190px;
-      border-radius: 999px;
-      border: 2px solid #d4af37;
-      background: #171c28;
-      color: #fff;
-      font-size: 1.15rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .board-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .board-input {
-      flex: 1;
-      min-width: 220px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #151923;
-      color: #fff;
-      font-size: 0.88rem;
-    }
-
-    .notes-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .note-item {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #151923;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 0.88rem;
-    }
-
-    .meta {
-      font-size: 0.84rem;
+    .footer-note {
+      margin-top: 10px;
+      font-size: 0.8rem;
       color: #9ca3af;
       display: flex;
       justify-content: space-between;
@@ -238,227 +202,479 @@
       <div class="brand">
         <div class="badge">Elt</div>
         <div>
-          <div class="title">Elt Lab</div>
+          <div class="title">Elt Arcade</div>
           <div class="sub">STAY WITH US</div>
           <div class="quote">Cold water feels warm when your hands are freezing.</div>
         </div>
       </div>
     </header>
 
-    <nav class="tabs">
-      <button class="tab-btn active" data-tab="reflex" type="button">1. تحدي رد الفعل</button>
-      <button class="tab-btn" data-tab="wheel" type="button">2. عجلة Elt</button>
-      <button class="tab-btn" data-tab="duel" type="button">3. نقر 10 ثوانٍ</button>
-      <button class="tab-btn" data-tab="board" type="button">4. لوحة أفكار الروم</button>
+    <nav class="game-tabs">
+      <button class="g-tab active" data-game="snake" type="button">1. Elt Snake (ثعبان الذهب)</button>
+      <button class="g-tab" data-game="breakout" type="button">2. Elt Breakout (كاسر الكتل)</button>
+      <button class="g-tab" data-game="drift" type="button">3. Elt Drift (تفادي الشهب)</button>
     </nav>
 
-    <!-- 1. Reflex -->
-    <section id="tab-reflex" class="card">
-      <div id="reflexBox" class="reflex-box reflex-idle">اضغط هنا لبدء اختبار رد الفعل</div>
-      <div class="meta">
-        <span id="reflexResult">آخر نتيجة: —</span>
-        <span id="reflexBest">أسرع استجابة: —</span>
-      </div>
-    </section>
-
-    <!-- 2. Wheel -->
-    <section id="tab-wheel" class="card hidden">
-      <div id="wheelOut" class="wheel-out">اضغط "لف العجلة" لاختيار تحدٍ أو فكرة للروم</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button id="spinBtn" class="btn light" type="button">لف العجلة</button>
-      </div>
-    </section>
-
-    <!-- 3. 10s Click Duel -->
-    <section id="tab-duel" class="card hidden">
-      <div class="duel-area">
-        <div class="meta" style="width:100%;max-width:420px;">
-          <span id="duelTimer">الوقت المتبقي: 10.0s</span>
-          <span id="duelCount">النقرات: 0</span>
-          <span id="duelBest">الأعلى: 0</span>
+    <section class="card">
+      <div class="top-bar">
+        <div class="pills">
+          <span id="scorePill" class="pill gold">النقاط: 0</span>
+          <span id="bestPill" class="pill">الأعلى: 0</span>
+          <span id="extraPill" class="pill">المستوى: 1</span>
+          <span id="statePill" class="pill">الحالة: جاري اللعب</span>
         </div>
-        <button id="tapBtn" class="big-tap" type="button">اضغط هنا!</button>
-        <button id="resetDuelBtn" class="btn" type="button">إعادة الجولة</button>
-      </div>
-    </section>
 
-    <!-- 4. Room Board -->
-    <section id="tab-board" class="card hidden">
-      <div class="board-row">
-        <input id="noteInput" class="board-input" type="text" placeholder="اكتب فكرة أو تحدٍ أو سؤال للروم..." />
-        <button id="addNoteBtn" class="btn light" type="button">إضافة</button>
-        <button id="clearNotesBtn" class="btn" type="button">مسح الكل</button>
+        <div class="actions">
+          <button id="pauseBtn" class="btn" type="button">إيقاف / استئناف</button>
+          <button id="restartBtn" class="btn main" type="button">إعادة اللعب</button>
+        </div>
       </div>
-      <div id="notesList" class="notes-list"></div>
+
+      <canvas id="gameCanvas" width="920" height="410"></canvas>
+
+      <div class="touch-pad">
+        <button id="padUp" class="pad-btn" type="button">▲</button>
+        <button id="padLeft" class="pad-btn" type="button">◀</button>
+        <button id="padDown" class="pad-btn" type="button">▼</button>
+        <button id="padRight" class="pad-btn" type="button">▶</button>
+      </div>
+
+      <div id="helpNote" class="footer-note">
+        <span>تحكم: الأسهم أو WASD أو أزرار الاتجاهات</span>
+        <span style="color:#22c55e;">● يعمل محلياً داخل النشاط</span>
+      </div>
     </section>
   </div>
 
   <script>
     (function () {
-      // Tabs
-      const tabBtns = document.querySelectorAll(".tab-btn");
-      const sections = {
-        reflex: document.getElementById("tab-reflex"),
-        wheel: document.getElementById("tab-wheel"),
-        duel: document.getElementById("tab-duel"),
-        board: document.getElementById("tab-board")
-      };
+      const canvas = document.getElementById("gameCanvas");
+      const ctx = canvas.getContext("2d");
 
-      tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-          const target = btn.getAttribute("data-tab");
-          tabBtns.forEach(b => b.classList.toggle("active", b === btn));
-          Object.keys(sections).forEach(k => {
-            sections[k].classList.toggle("hidden", k !== target);
+      const tabs = document.querySelectorAll(".g-tab");
+      const scorePill = document.getElementById("scorePill");
+      const bestPill = document.getElementById("bestPill");
+      const extraPill = document.getElementById("extraPill");
+      const statePill = document.getElementById("statePill");
+      const helpNote = document.getElementById("helpNote").firstElementChild;
+      const pauseBtn = document.getElementById("pauseBtn");
+      const restartBtn = document.getElementById("restartBtn");
+
+      const padUp = document.getElementById("padUp");
+      const padDown = document.getElementById("padDown");
+      const padLeft = document.getElementById("padLeft");
+      const padRight = document.getElementById("padRight");
+
+      let currentGame = "snake";
+      let paused = false;
+      let gameOver = false;
+      let score = 0;
+      let bests = { snake: 0, breakout: 0, drift: 0 };
+
+      const keys = { up: false, down: false, left: false, right: false };
+
+      // --- SNAKE STATE ---
+      const gridSize = 20;
+      const cols = Math.floor(canvas.width / gridSize);
+      const rows = Math.floor(canvas.height / gridSize);
+      let snake = [];
+      let snakeDir = { x: 1, y: 0 };
+      let nextSnakeDir = { x: 1, y: 0 };
+      let food = { x: 10, y: 10 };
+      let snakeTick = 0;
+
+      // --- BREAKOUT STATE ---
+      let paddle = { x: canvas.width / 2 - 60, y: canvas.height - 28, w: 120, h: 14 };
+      let ball = { x: canvas.width / 2, y: canvas.height - 50, r: 8, vx: 4.5, vy: -4.5 };
+      let bricks = [];
+      let lives = 3;
+      let level = 1;
+
+      // --- DRIFT STATE ---
+      let ship = { x: 110, y: canvas.height / 2, r: 16, spd: 5.5 };
+      let obstacles = [];
+      let driftTick = 0;
+
+      function setGameOver(msg) {
+        gameOver = true;
+        statePill.textContent = "الحالة: " + (msg || "انتهت الجولة");
+        if (score > bests[currentGame]) {
+          bests[currentGame] = score;
+        }
+        updateHud();
+      }
+
+      function updateHud() {
+        scorePill.textContent = "النقاط: " + score;
+        bestPill.textContent = "الأعلى: " + bests[currentGame];
+        if (currentGame === "snake") {
+          extraPill.textContent = "الطول: " + snake.length;
+          helpNote.textContent = "تحكم بالثعبان: الأسهم / WASD / أزرار الاتجاهات";
+        } else if (currentGame === "breakout") {
+          extraPill.textContent = "الأرواح: " + lives + " | مرحلة " + level;
+          helpNote.textContent = "تحكم بالمضرب: الأسهم ⬅️ ➡️ أو الماوس / اللمس";
+        } else {
+          extraPill.textContent = "السرعة: " + (1 + Math.floor(score / 50));
+          helpNote.textContent = "تحكم بالطائرة: الأسهم / WASD / الماوس / اللمس";
+        }
+      }
+
+      function spawnFood() {
+        while (true) {
+          const fx = Math.floor(Math.random() * cols);
+          const fy = Math.floor(Math.random() * rows);
+          if (!snake.some(s => s.x === fx && s.y === fy)) {
+            food = { x: fx, y: fy };
+            break;
+          }
+        }
+      }
+
+      function buildBricks(lvl) {
+        bricks = [];
+        const rowsB = Math.min(6, 3 + lvl);
+        const colsB = 10;
+        const pad = 8;
+        const totalW = canvas.width - 60;
+        const bw = (totalW - pad * (colsB - 1)) / colsB;
+        const bh = 22;
+        for (let r = 0; r < rowsB; r++) {
+          for (let c = 0; c < colsB; c++) {
+            bricks.push({
+              x: 30 + c * (bw + pad),
+              y: 34 + r * (bh + pad),
+              w: bw,
+              h: bh,
+              alive: true,
+              gold: r === 0
+            });
+          }
+        }
+      }
+
+      function resetBallOnPaddle() {
+        paddle.x = canvas.width / 2 - paddle.w / 2;
+        ball.x = canvas.width / 2;
+        ball.y = paddle.y - 16;
+        const spd = 4.5 + (level - 1) * 0.5;
+        ball.vx = (Math.random() < 0.5 ? -1 : 1) * spd;
+        ball.vy = -spd;
+      }
+
+      function initGame(name) {
+        if (name) currentGame = name;
+        paused = false;
+        gameOver = false;
+        score = 0;
+        statePill.textContent = "الحالة: قيد اللعب";
+
+        if (currentGame === "snake") {
+          const midX = Math.floor(cols / 2);
+          const midY = Math.floor(rows / 2);
+          snake = [{ x: midX, y: midY }, { x: midX - 1, y: midY }, { x: midX - 2, y: midY }];
+          snakeDir = { x: 1, y: 0 };
+          nextSnakeDir = { x: 1, y: 0 };
+          snakeTick = 0;
+          spawnFood();
+        } else if (currentGame === "breakout") {
+          lives = 3;
+          level = 1;
+          buildBricks(level);
+          resetBallOnPaddle();
+        } else if (currentGame === "drift") {
+          ship = { x: 110, y: canvas.height / 2, r: 16, spd: 5.5 };
+          obstacles = [];
+          driftTick = 0;
+        }
+
+        updateHud();
+      }
+
+      function stepSnake() {
+        snakeTick++;
+        const speedDelay = Math.max(4, 8 - Math.floor(score / 40));
+        if (snakeTick % speedDelay !== 0) return;
+
+        snakeDir = { ...nextSnakeDir };
+        const head = { x: snake[0].x + snakeDir.x, y: snake[0].y + snakeDir.y };
+
+        if (head.x < 0 || head.x >= cols || head.y < 0 || head.y >= rows || snake.some(s => s.x === head.x && s.y === head.y)) {
+          setGameOver("اصطدام! انتهت الجولة");
+          return;
+        }
+
+        snake.unshift(head);
+        if (head.x === food.x && head.y === food.y) {
+          score += 10;
+          if (score > bests.snake) bests.snake = score;
+          spawnFood();
+          updateHud();
+        } else {
+          snake.pop();
+        }
+      }
+
+      function drawSnake() {
+        ctx.fillStyle = food.x * gridSize;
+        ctx.fillStyle = "#d4af37";
+        ctx.beginPath();
+        ctx.arc(food.x * gridSize + gridSize / 2, food.y * gridSize + gridSize / 2, gridSize * 0.38, 0, Math.PI * 2);
+        ctx.fill();
+
+        snake.forEach((seg, idx) => {
+          ctx.fillStyle = idx === 0 ? "#ffffff" : "#9ca3af";
+          ctx.fillRect(seg.x * gridSize + 2, seg.y * gridSize + 2, gridSize - 4, gridSize - 4);
+        });
+      }
+
+      function stepBreakout() {
+        if (keys.left) paddle.x -= 8;
+        if (keys.right) paddle.x += 8;
+        paddle.x = Math.max(6, Math.min(canvas.width - paddle.w - 6, paddle.x));
+
+        ball.x += ball.vx;
+        ball.y += ball.vy;
+
+        if (ball.x - ball.r < 0) { ball.x = ball.r; ball.vx *= -1; }
+        if (ball.x + ball.r > canvas.width) { ball.x = canvas.width - ball.r; ball.vx *= -1; }
+        if (ball.y - ball.r < 0) { ball.y = ball.r; ball.vy *= -1; }
+
+        if (ball.y + ball.r > canvas.height) {
+          lives--;
+          if (lives <= 0) {
+            setGameOver("نفدت الأرواح");
+            return;
+          }
+          resetBallOnPaddle();
+          updateHud();
+        }
+
+        if (
+          ball.vy > 0 &&
+          ball.y + ball.r >= paddle.y &&
+          ball.y - ball.r <= paddle.y + paddle.h &&
+          ball.x >= paddle.x &&
+          ball.x <= paddle.x + paddle.w
+        ) {
+          const hitPos = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
+          ball.vx = hitPos * 6;
+          ball.vy = -Math.abs(ball.vy);
+        }
+
+        let remaining = 0;
+        for (const b of bricks) {
+          if (!b.alive) continue;
+          remaining++;
+          if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + b.w && ball.y + ball.r > b.y && ball.y - ball.r < b.y + b.h) {
+            b.alive = false;
+            remaining--;
+            ball.vy *= -1;
+            score += b.gold ? 20 : 10;
+            if (score > bests.breakout) bests.breakout = score;
+            updateHud();
+          }
+        }
+
+        if (remaining === 0) {
+          level++;
+          score += 50;
+          buildBricks(level);
+          resetBallOnPaddle();
+          updateHud();
+        }
+      }
+
+      function drawBreakout() {
+        for (const b of bricks) {
+          if (!b.alive) continue;
+          ctx.fillStyle = b.gold ? "#d4af37" : "#374151";
+          ctx.fillRect(b.x, b.y, b.w, b.h);
+        }
+
+        ctx.fillStyle = "#f5f5f7";
+        ctx.fillRect(paddle.x, paddle.y, paddle.w, paddle.h);
+
+        ctx.fillStyle = "#d4af37";
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function stepDrift() {
+        driftTick++;
+        if (keys.up) ship.y -= ship.spd;
+        if (keys.down) ship.y += ship.spd;
+        if (keys.left) ship.x -= ship.spd;
+        if (keys.right) ship.x += ship.spd;
+
+        ship.x = Math.max(ship.r + 6, Math.min(canvas.width - ship.r - 6, ship.x));
+        ship.y = Math.max(ship.r + 6, Math.min(canvas.height - ship.r - 6, ship.y));
+
+        const spawnRate = Math.max(12, 26 - Math.floor(score / 60));
+        if (driftTick % spawnRate === 0) {
+          const isOrb = Math.random() < 0.45;
+          obstacles.push({
+            x: canvas.width + 20,
+            y: Math.random() * (canvas.height - 40) + 20,
+            r: isOrb ? 10 : 15,
+            spd: (isOrb ? 4.2 : 5.4) + Math.min(4, score / 80),
+            orb: isOrb
           });
+        }
+
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+          const ob = obstacles[i];
+          ob.x -= ob.spd;
+
+          const dx = ob.x - ship.x;
+          const dy = ob.y - ship.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < ob.r + ship.r) {
+            if (ob.orb) {
+              score += 10;
+              if (score > bests.drift) bests.drift = score;
+              updateHud();
+              obstacles.splice(i, 1);
+              continue;
+            } else {
+              setGameOver("اصطدام بشهاب");
+              return;
+            }
+          }
+
+          if (ob.x < -30) obstacles.splice(i, 1);
+        }
+      }
+
+      function drawDrift() {
+        ctx.fillStyle = "#f5f5f7";
+        ctx.beginPath();
+        ctx.moveTo(ship.x + ship.r, ship.y);
+        ctx.lineTo(ship.x - ship.r, ship.y - ship.r * 0.8);
+        ctx.lineTo(ship.x - ship.r * 0.6, ship.y);
+        ctx.lineTo(ship.x - ship.r, ship.y + ship.r * 0.8);
+        ctx.closePath();
+        ctx.fill();
+
+        for (const ob of obstacles) {
+          if (ob.orb) {
+            ctx.fillStyle = "#d4af37";
+            ctx.beginPath();
+            ctx.arc(ob.x, ob.y, ob.r, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = "#ef4444";
+            ctx.fillRect(ob.x - ob.r, ob.y - ob.r, ob.r * 2, ob.r * 2);
+          }
+        }
+      }
+
+      function loop() {
+        if (!paused && !gameOver) {
+          if (currentGame === "snake") stepSnake();
+          else if (currentGame === "breakout") stepBreakout();
+          else if (currentGame === "drift") stepDrift();
+        }
+
+        ctx.fillStyle = "#050609";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        if (currentGame === "snake") drawSnake();
+        else if (currentGame === "breakout") drawBreakout();
+        else if (currentGame === "drift") drawDrift();
+
+        if (gameOver) {
+          ctx.fillStyle = "rgba(0,0,0,0.72)";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 26px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("انتهت الجولة — اضغط إعادة اللعب", canvas.width / 2, canvas.height / 2 - 8);
+          ctx.fillStyle = "#d4af37";
+          ctx.font = "18px sans-serif";
+          ctx.fillText("نقاطك: " + score, canvas.width / 2, canvas.height / 2 + 24);
+        }
+
+        requestAnimationFrame(loop);
+      }
+
+      function applyDir(dir) {
+        if (dir === "up") {
+          keys.up = true;
+          if (snakeDir.y !== 1) nextSnakeDir = { x: 0, y: -1 };
+        } else if (dir === "down") {
+          keys.down = true;
+          if (snakeDir.y !== -1) nextSnakeDir = { x: 0, y: 1 };
+        } else if (dir === "left") {
+          keys.left = true;
+          if (snakeDir.x !== 1) nextSnakeDir = { x: -1, y: 0 };
+        } else if (dir === "right") {
+          keys.right = true;
+          if (snakeDir.x !== -1) nextSnakeDir = { x: 1, y: 0 };
+        }
+      }
+
+      window.addEventListener("keydown", e => {
+        const k = e.key.toLowerCase();
+        if (k === "arrowup" || k === "w") applyDir("up");
+        if (k === "arrowdown" || k === "s") applyDir("down");
+        if (k === "arrowleft" || k === "a") applyDir("left");
+        if (k === "arrowright" || k === "d") applyDir("right");
+      });
+
+      window.addEventListener("keyup", e => {
+        const k = e.key.toLowerCase();
+        if (k === "arrowup" || k === "w") keys.up = false;
+        if (k === "arrowdown" || k === "s") keys.down = false;
+        if (k === "arrowleft" || k === "a") keys.left = false;
+        if (k === "arrowright" || k === "d") keys.right = false;
+      });
+
+      function bindPad(el, dir) {
+        el.addEventListener("pointerdown", () => applyDir(dir));
+        el.addEventListener("pointerup", () => { keys[dir] = false; });
+        el.addEventListener("pointerleave", () => { keys[dir] = false; });
+      }
+      bindPad(padUp, "up");
+      bindPad(padDown, "down");
+      bindPad(padLeft, "left");
+      bindPad(padRight, "right");
+
+      function onPointerMove(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = ((clientX - rect.left) / rect.width) * canvas.width;
+        const y = ((clientY - rect.top) / rect.height) * canvas.height;
+        if (currentGame === "breakout") {
+          paddle.x = Math.max(6, Math.min(canvas.width - paddle.w - 6, x - paddle.w / 2));
+        } else if (currentGame === "drift") {
+          ship.x = Math.max(ship.r + 6, Math.min(canvas.width - ship.r - 6, x));
+          ship.y = Math.max(ship.r + 6, Math.min(canvas.height - ship.r - 6, y));
+        }
+      }
+
+      canvas.addEventListener("mousemove", e => onPointerMove(e.clientX, e.clientY));
+      canvas.addEventListener("touchmove", e => {
+        if (e.touches && e.touches[0]) onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      tabs.forEach(t => {
+        t.addEventListener("click", () => {
+          tabs.forEach(btn => btn.classList.toggle("active", btn === t));
+          initGame(t.getAttribute("data-game"));
         });
       });
 
-      // 1. Reflex
-      const reflexBox = document.getElementById("reflexBox");
-      const reflexResult = document.getElementById("reflexResult");
-      const reflexBest = document.getElementById("reflexBest");
-      let rState = "idle"; // idle | waiting | go
-      let rTimer = null;
-      let goTime = 0;
-      let bestMs = null;
-
-      reflexBox.addEventListener("click", () => {
-        if (rState === "idle") {
-          rState = "waiting";
-          reflexBox.className = "reflex-box reflex-wait";
-          reflexBox.textContent = "انتظر اللون الأخضر... لا تضغط الآن";
-          clearTimeout(rTimer);
-          rTimer = setTimeout(() => {
-            rState = "go";
-            goTime = performance.now();
-            reflexBox.className = "reflex-box reflex-go";
-            reflexBox.textContent = "اضغط الآن بأسرع ما يمكن!";
-          }, 1200 + Math.random() * 2400);
-        } else if (rState === "waiting") {
-          clearTimeout(rTimer);
-          rState = "idle";
-          reflexBox.className = "reflex-box reflex-idle";
-          reflexBox.textContent = "ضغطت بدري! اضغط للمحاولة من جديد";
-        } else if (rState === "go") {
-          const ms = Math.round(performance.now() - goTime);
-          reflexResult.textContent = `آخر نتيجة: ${ms} ms`;
-          if (bestMs === null || ms < bestMs) {
-            bestMs = ms;
-            reflexBest.textContent = `أسرع استجابة: ${bestMs} ms`;
-          }
-          rState = "idle";
-          reflexBox.className = "reflex-box reflex-idle";
-          reflexBox.textContent = `${ms} ms — اضغط لإعادة الاختبار`;
-        }
+      restartBtn.addEventListener("click", () => initGame(currentGame));
+      pauseBtn.addEventListener("click", () => {
+        if (gameOver) return;
+        paused = !paused;
+        statePill.textContent = paused ? "الحالة: متوقف مؤقتاً" : "الحالة: قيد اللعب";
       });
 
-      // 2. Wheel
-      const spinBtn = document.getElementById("spinBtn");
-      const wheelOut = document.getElementById("wheelOut");
-      const wheelOptions = [
-        "تحدي أسرع رد فعل في الروم",
-        "نقاش سريع: أفضل لعبة جماعية حالياً",
-        "جولة شطرنج سريعة أو تحدي 10 ثوانٍ",
-        "سؤال عشوائي لكل شخص في الروم",
-        "اختيار فكرة جديدة لإضافتها للنشاط",
-        "استراحة قصيرة مع مشروب أو شاي"
-      ];
-
-      spinBtn.addEventListener("click", () => {
-        spinBtn.disabled = true;
-        let ticks = 0;
-        const iv = setInterval(() => {
-          ticks++;
-          wheelOut.textContent = wheelOptions[Math.floor(Math.random() * wheelOptions.length)];
-          if (ticks >= 10) {
-            clearInterval(iv);
-            spinBtn.disabled = false;
-          }
-        }, 75);
-      });
-
-      // 3. 10s Click Duel
-      const tapBtn = document.getElementById("tapBtn");
-      const resetDuelBtn = document.getElementById("resetDuelBtn");
-      const duelTimer = document.getElementById("duelTimer");
-      const duelCount = document.getElementById("duelCount");
-      const duelBest = document.getElementById("duelBest");
-      let taps = 0;
-      let left = 10;
-      let intervalId = null;
-      let activeDuel = false;
-      let topTaps = 0;
-
-      function resetDuel() {
-        clearInterval(intervalId);
-        taps = 0;
-        left = 10;
-        activeDuel = false;
-        duelTimer.textContent = "الوقت المتبقي: 10.0s";
-        duelCount.textContent = "النقرات: 0";
-      }
-
-      tapBtn.addEventListener("click", () => {
-        if (!activeDuel && left === 10) {
-          activeDuel = true;
-          const start = performance.now();
-          intervalId = setInterval(() => {
-            const elapsed = (performance.now() - start) / 1000;
-            left = Math.max(0, +(10 - elapsed).toFixed(1));
-            duelTimer.textContent = `الوقت المتبقي: ${left.toFixed(1)}s`;
-            if (left <= 0) {
-              clearInterval(intervalId);
-              activeDuel = false;
-              if (taps > topTaps) {
-                topTaps = taps;
-                duelBest.textContent = `الأعلى: ${topTaps}`;
-              }
-              duelTimer.textContent = "انتهى الوقت!";
-            }
-          }, 100);
-        }
-        if (left > 0) {
-          taps++;
-          duelCount.textContent = `النقرات: ${taps}`;
-        }
-      });
-
-      resetDuelBtn.addEventListener("click", resetDuel);
-
-      // 4. Room Board
-      const noteInput = document.getElementById("noteInput");
-      const addNoteBtn = document.getElementById("addNoteBtn");
-      const clearNotesBtn = document.getElementById("clearNotesBtn");
-      const notesList = document.getElementById("notesList");
-      let notes = ["فكرة: إضافة وضع شطرنج سريع أو تحدي أسئلة للروم"];
-
-      function renderNotes() {
-        if (!notes.length) {
-          notesList.innerHTML = `<div class="note-item" style="color:#9ca3af;">لا توجد أفكار مضافة حالياً.</div>`;
-          return;
-        }
-        notesList.innerHTML = notes.map(n => `<div class="note-item">• ${n}</div>`).join("");
-      }
-
-      function addNote() {
-        const val = noteInput.value.trim();
-        if (!val) return;
-        notes.unshift(val);
-        noteInput.value = "";
-        renderNotes();
-      }
-
-      addNoteBtn.addEventListener("click", addNote);
-      noteInput.addEventListener("keydown", e => {
-        if (e.key === "Enter") addNote();
-      });
-      clearNotesBtn.addEventListener("click", () => {
-        notes = [];
-        renderNotes();
-      });
-
-      renderNotes();
+      initGame("snake");
+      requestAnimationFrame(loop);
     })();
   </script>
 </body>
