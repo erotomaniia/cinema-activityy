@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>قاعة السينما — Move.ce</title>
+  <title>Elt Cinema — STAY WITH US</title>
   <style>
     :root {
-      --bg: #090b10;
-      --surface: #121622;
-      --surface-2: #191f30;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f3f6fc;
-      --muted: #98a2b3;
-      --accent: #ef4444;
-      --accent-hover: #dc2626;
-      --gold: #f59e0b;
+      --bg: #07080a;
+      --panel: #101216;
+      --panel-2: #161920;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f5f5f7;
+      --muted: #9ca3af;
+      --silver: #d1d5db;
+      --accent: #e5e7eb;
+      --gold: #d4af37;
     }
 
     * {
@@ -24,144 +24,177 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      font-family: Georgia, "Times New Roman", serif;
       background:
-        radial-gradient(circle at top right, rgba(239, 68, 68, 0.14), transparent 36%),
-        radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.10), transparent 40%),
+        radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.06), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.06), transparent 42%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
       padding: 20px;
     }
 
-    .container {
-      max-width: 1120px;
+    .wrap {
+      max-width: 1140px;
       margin: 0 auto;
     }
 
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
+    .hero {
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      gap: 18px;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 16px 20px;
-      background: rgba(18, 22, 34, 0.85);
+      background: linear-gradient(135deg, rgba(22, 25, 32, 0.96), rgba(10, 12, 16, 0.98));
       border: 1px solid var(--border);
-      border-radius: 16px;
-      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      padding: 18px 22px;
       margin-bottom: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #ef4444, #991b1b);
+    .logo-frame {
+      width: 110px;
+      height: 110px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #050608;
       display: grid;
       place-items: center;
-      font-size: 20px;
-      box-shadow: 0 8px 24px rgba(239, 68, 68, 0.28);
     }
 
-    .brand h1 {
-      font-size: 1.15rem;
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.08);
+    }
+
+    .brand-title {
+      font-size: 2rem;
+      letter-spacing: 2px;
       font-weight: 700;
-    }
-
-    .brand p {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .search-input,
-    .filter-select {
-      background: var(--surface-2);
       color: var(--text);
-      border: 1px solid var(--border);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      margin-top: 4px;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--silver);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .brand-quote {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      padding: 9px 14px;
       border-radius: 10px;
-      padding: 9px 13px;
-      font-size: 0.9rem;
-      outline: none;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.18s ease;
     }
 
-    .search-input {
-      min-width: 210px;
+    .mode-btn.active {
+      background: var(--text);
+      color: #090a0d;
+      font-weight: 700;
+      border-color: var(--text);
     }
 
-    .search-input:focus,
-    .filter-select:focus {
-      border-color: rgba(239, 68, 68, 0.6);
-    }
-
-    .player-panel {
-      background: var(--surface);
+    .stage {
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px;
       margin-bottom: 24px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
-    .player-header {
+    .stage-top {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
     }
 
-    .now-playing {
+    .stage-title {
       font-size: 1.05rem;
       font-weight: 700;
     }
 
-    .player-meta {
-      font-size: 0.85rem;
-      color: var(--muted);
+    .stage-tag {
+      font-size: 0.8rem;
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.08);
     }
 
-    video {
+    .screen-box {
+      position: relative;
       width: 100%;
+      aspect-ratio: 16 / 9;
       max-height: 58vh;
-      border-radius: 14px;
       background: #000;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      display: block;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .status-bar {
+    .screen-box iframe,
+    .screen-box video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .stage-note {
       margin-top: 10px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
+      font-family: system-ui, -apple-system, sans-serif;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .grid {
+    .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 16px;
     }
 
     .card {
-      background: var(--surface);
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
@@ -172,268 +205,267 @@
 
     .card:hover {
       transform: translateY(-3px);
-      border-color: rgba(239, 68, 68, 0.45);
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
-    .card.active {
+    .card.selected {
       border-color: var(--gold);
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
     }
 
-    .poster-box {
-      position: relative;
-      height: 150px;
-      background: linear-gradient(135deg, #1b2236, #0d1018);
+    .thumb {
+      height: 145px;
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.85)),
+        #0c0e13;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-    }
-
-    .poster-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .poster-fallback {
-      color: var(--muted);
-      font-size: 0.88rem;
-      padding: 12px;
+      padding: 14px;
       text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .thumb-label {
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+      color: var(--silver);
     }
 
     .card-body {
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       flex: 1;
+      font-family: system-ui, -apple-system, sans-serif;
     }
 
-    .card-title {
-      font-size: 1rem;
+    .card-name {
+      font-size: 0.98rem;
       font-weight: 700;
     }
 
-    .card-info {
+    .card-desc {
       font-size: 0.82rem;
       color: var(--muted);
     }
 
-    .play-btn {
+    .card-btn {
       margin-top: auto;
-      width: 100%;
       padding: 10px 12px;
-      border: 0;
       border-radius: 10px;
-      background: var(--accent);
-      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--panel-2);
+      color: var(--text);
       font-weight: 700;
-      font-size: 0.9rem;
       cursor: pointer;
-      transition: background 0.15s ease;
+      transition: 0.15s ease;
     }
 
-    .play-btn:hover {
-      background: var(--accent-hover);
+    .card-btn:hover {
+      background: var(--text);
+      color: #090a0d;
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .logo-frame {
+        margin: 0 auto;
+      }
+      .mode-switch {
+        justify-content: center;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-badge">🎬</div>
-        <div>
-          <h1>قاعة السينما</h1>
-          <p>مشاهدة مباشرة داخل نشاط ديسكورد</p>
-        </div>
+  <div class="wrap">
+    <header class="hero">
+      <div class="logo-frame">
+        <!-- ارفع صورة الشعار باسم elt-logo.jpg في نفس مجلد index.html -->
+        <img
+          src="./elt-logo.jpg"
+          alt="Elt Logo"
+          onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: 'Elt', style: 'font-size:1.8rem;font-weight:700;' }))"
+        />
       </div>
 
-      <div class="controls">
-        <input
-          id="searchInput"
-          class="search-input"
-          type="text"
-          placeholder="ابحث عن مقطع أو فيلم..."
-        />
-        <select id="genreSelect" class="filter-select">
-          <option value="all">كل التصنيفات</option>
-          <option value="أكشن">أكشن</option>
-          <option value="خيال علمي">خيال علمي</option>
-          <option value="مغامرة">مغامرة</option>
-        </select>
+      <div>
+        <div class="brand-title">Elt</div>
+        <div class="brand-sub">STAY WITH US</div>
+        <div class="brand-quote">Cold water feels warm when your hands are freezing.</div>
+      </div>
+
+      <div class="mode-switch">
+        <button id="btnYtMode" class="mode-btn active" type="button">مشغّل يوتيوب</button>
+        <button id="btnMp4Mode" class="mode-btn" type="button">مشغّل MP4 مباشر</button>
       </div>
     </header>
 
-    <section class="player-panel">
-      <div class="player-header">
-        <div id="nowPlayingTitle" class="now-playing">اختر مقطعاً لبدء التشغيل</div>
-        <div id="nowPlayingMeta" class="player-meta">جاهز للتشغيل داخل النشاط</div>
+    <section class="stage">
+      <div class="stage-top">
+        <div id="nowTitle" class="stage-title">اختر مقطعاً لبدء العرض</div>
+        <div id="modeBadge" class="stage-tag">وضع يوتيوب</div>
       </div>
-      <video id="mainVideo" controls playsinline preload="metadata"></video>
-      <div class="status-bar">
-        <span id="playerStatus">الحالة: في انتظار الاختيار</span>
-        <span>مصدر البث: رابط MP4 مباشر</span>
+
+      <div class="screen-box">
+        <iframe
+          id="ytFrame"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+        <video
+          id="mp4Player"
+          class="hidden"
+          controls
+          playsinline
+          preload="metadata"
+        ></video>
+      </div>
+
+      <div class="stage-note">
+        <span id="statusText">جاهز للتشغيل داخل سيرفر Elt</span>
+        <span>إذا لم يفتح يوتيوب داخل النشاط اضغط "مشغّل MP4 مباشر"</span>
       </div>
     </section>
 
-    <main id="moviesGrid" class="grid"></main>
+    <section id="itemsGrid" class="cards"></section>
   </div>
 
   <script>
-    const MOVIES = [
+    const ITEMS = [
       {
-        title: "For Bigger Blazes",
-        year: "2026",
-        genre: "أكشن",
-        poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlNOMCL9r4iXSlcsGOnhRfQm9etyiGoOMhDcR-QFlqmA&s=10",
-        video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+        title: "Lofi Classical & Ambient Session",
+        category: "Elt Lounge • YouTube",
+        youtubeId: "jfKfPfyJRdk",
+        mp4Url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
       },
       {
-        title: "For Bigger Escape",
-        year: "2025",
-        genre: "مغامرة",
-        poster: "https://cdn.discordapp.com/attachments/1580577057354551328/1580600199854825472/images.jpg?ex=6b1c1025&is=6b1abea5&hm=a77fe113e548a470ae3d427b217be83d68f1387005e3d943fda1e8fb75b7379d&",
-        video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscape.mp4"
+        title: "Cinematic Night Drive",
+        category: "Elt Night • YouTube",
+        youtubeId: "5qap5aO4i9A",
+        mp4Url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscape.mp4"
       },
       {
-        title: "Tears of Steel",
-        year: "2024",
-        genre: "خيال علمي",
-        poster: "https://cdn.discordapp.com/attachments/1580577057354551328/1580600199854825472/images.jpg?ex=6b1c1025&is=6b1abea5&hm=a77fe113e548a470ae3d427b217be83d68f1387005e3d943fda1e8fb75b7379d&",
-        video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"
+        title: "Tears of Steel Short",
+        category: "Elt Cinema • Sci-Fi",
+        youtubeId: "R6MlUcm9T8Y",
+        mp4Url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"
       },
       {
-        title: "Sintel Short",
-        year: "2023",
-        genre: "خيال علمي",
-        poster: "https://cdn.discordapp.com/attachments/1580577057354551328/1580600199854825472/images.jpg?ex=6b1c1025&is=6b1abea5&hm=a77fe113e548a470ae3d427b217be83d68f1387005e3d943fda1e8fb75b7379d&",
-        video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"
+        title: "Big Buck Bunny Clip",
+        category: "Elt Theatre • Animation",
+        youtubeId: "aqz-KE-bpKQ",
+        mp4Url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
       }
     ];
 
-    const gridEl = document.getElementById("moviesGrid");
-    const searchEl = document.getElementById("searchInput");
-    const genreEl = document.getElementById("genreSelect");
-    const videoEl = document.getElementById("mainVideo");
-    const titleEl = document.getElementById("nowPlayingTitle");
-    const metaEl = document.getElementById("nowPlayingMeta");
-    const statusEl = document.getElementById("playerStatus");
+    let currentMode = "yt"; // "yt" أو "mp4"
+    let selectedIdx = 0;
 
-    let activeIndex = 0;
+    const ytFrame = document.getElementById("ytFrame");
+    const mp4Player = document.getElementById("mp4Player");
+    const btnYtMode = document.getElementById("btnYtMode");
+    const btnMp4Mode = document.getElementById("btnMp4Mode");
+    const nowTitle = document.getElementById("nowTitle");
+    const modeBadge = document.getElementById("modeBadge");
+    const statusText = document.getElementById("statusText");
+    const itemsGrid = document.getElementById("itemsGrid");
 
-    function createPosterElement(movie) {
-      if (!movie.poster) {
-        const div = document.createElement("div");
-        div.className = "poster-fallback";
-        div.textContent = movie.title;
-        return div;
-      }
-
-      const img = document.createElement("img");
-      img.src = movie.poster;
-      img.alt = movie.title;
-      img.loading = "lazy";
-      img.onerror = () => {
-        const fallback = document.createElement("div");
-        fallback.className = "poster-fallback";
-        fallback.textContent = movie.title;
-        img.replaceWith(fallback);
-      };
-      return img;
+    function applyModeUI() {
+      const isYt = currentMode === "yt";
+      btnYtMode.classList.toggle("active", isYt);
+      btnMp4Mode.classList.toggle("active", !isYt);
+      ytFrame.classList.toggle("hidden", !isYt);
+      mp4Player.classList.toggle("hidden", isYt);
+      modeBadge.textContent = isYt ? "وضع يوتيوب" : "وضع MP4 مباشر";
     }
 
-    function selectMovie(index, autoPlay = true) {
-      const movie = MOVIES[index];
-      if (!movie) return;
+    function loadItem(index, autoplay = false) {
+      const item = ITEMS[index];
+      if (!item) return;
+      selectedIdx = index;
+      nowTitle.textContent = `العرض الحالي: ${item.title}`;
 
-      activeIndex = index;
-      titleEl.textContent = `يشغّل الآن: ${movie.title}`;
-      metaEl.textContent = `${movie.genre} • ${movie.year}`;
-      statusEl.textContent = "الحالة: جاري تحميل المقطع...";
-
-      videoEl.src = movie.video;
-      videoEl.load();
-
-      if (autoPlay) {
-        videoEl.play().then(() => {
-          statusEl.textContent = "الحالة: المقطع يعمل الآن";
-        }).catch(() => {
-          statusEl.textContent = "الحالة: اضغط زر التشغيل داخل المشغّل";
-        });
+      if (currentMode === "yt") {
+        mp4Player.pause();
+        const params = autoplay ? "?autoplay=1&rel=0" : "?rel=0";
+        ytFrame.src = `https://www.youtube.com/embed/${item.youtubeId}${params}`;
+        statusText.textContent = "تم تحميل رابط يوتيوب في المشغّل";
+      } else {
+        ytFrame.src = "";
+        mp4Player.src = item.mp4Url;
+        mp4Player.load();
+        statusText.textContent = "جاري تحميل ملف MP4 المباشر...";
+        if (autoplay) {
+          mp4Player.play().then(() => {
+            statusText.textContent = "المقطع يعمل الآن";
+          }).catch(() => {
+            statusText.textContent = "اضغط زر التشغيل داخل المشغّل";
+          });
+        }
       }
 
-      renderCards();
+      renderGrid();
     }
 
-    function renderCards() {
-      const query = searchEl.value.trim().toLowerCase();
-      const selectedGenre = genreEl.value;
-
-      const filtered = MOVIES
-        .map((movie, idx) => ({ movie, idx }))
-        .filter(({ movie }) => {
-          const matchesQuery =
-            !query ||
-            movie.title.toLowerCase().includes(query) ||
-            movie.genre.toLowerCase().includes(query);
-          const matchesGenre = selectedGenre === "all" || movie.genre === selectedGenre;
-          return matchesQuery && matchesGenre;
-        });
-
-      gridEl.innerHTML = "";
-
-      if (filtered.length === 0) {
-        gridEl.innerHTML = `<div class="poster-fallback">لا توجد نتائج مطابقة</div>`;
-        return;
-      }
-
-      filtered.forEach(({ movie, idx }) => {
+    function renderGrid() {
+      itemsGrid.innerHTML = "";
+      ITEMS.forEach((item, idx) => {
         const card = document.createElement("article");
-        card.className = `card${idx === activeIndex ? " active" : ""}`;
+        card.className = `card${idx === selectedIdx ? " selected" : ""}`;
 
-        const posterBox = document.createElement("div");
-        posterBox.className = "poster-box";
-        posterBox.appendChild(createPosterElement(movie));
+        const thumb = document.createElement("div");
+        thumb.className = "thumb";
+        const label = document.createElement("div");
+        label.className = "thumb-label";
+        label.textContent = item.title;
+        thumb.appendChild(label);
 
         const body = document.createElement("div");
         body.className = "card-body";
 
-        const h3 = document.createElement("h3");
-        h3.className = "card-title";
-        h3.textContent = movie.title;
+        const name = document.createElement("h3");
+        name.className = "card-name";
+        name.textContent = item.title;
 
-        const info = document.createElement("div");
-        info.className = "card-info";
-        info.textContent = `${movie.genre} • ${movie.year}`;
+        const desc = document.createElement("p");
+        desc.className = "card-desc";
+        desc.textContent = item.category;
 
         const btn = document.createElement("button");
-        btn.className = "play-btn";
+        btn.className = "card-btn";
         btn.type = "button";
-        btn.textContent = idx === activeIndex ? "▶ قيد التشغيل" : "▶ تشغيل";
-        btn.addEventListener("click", () => selectMovie(idx, true));
+        btn.textContent = idx === selectedIdx ? "▶ قيد العرض" : "▶ تشغيل المقطع";
+        btn.addEventListener("click", () => loadItem(idx, true));
 
-        body.append(h3, info, btn);
-        card.append(posterBox, body);
-        gridEl.appendChild(card);
+        body.append(name, desc, btn);
+        card.append(thumb, body);
+        itemsGrid.appendChild(card);
       });
     }
 
-    videoEl.addEventListener("error", () => {
-      statusEl.textContent = "الحالة: تعذر تشغيل هذا الرابط داخل النشاط";
+    btnYtMode.addEventListener("click", () => {
+      currentMode = "yt";
+      applyModeUI();
+      loadItem(selectedIdx, true);
     });
 
-    videoEl.addEventListener("playing", () => {
-      statusEl.textContent = "الحالة: المقطع يعمل الآن";
+    btnMp4Mode.addEventListener("click", () => {
+      currentMode = "mp4";
+      applyModeUI();
+      loadItem(selectedIdx, true);
     });
 
-    searchEl.addEventListener("input", renderCards);
-    genreEl.addEventListener("change", renderCards);
+    mp4Player.addEventListener("playing", () => {
+      statusText.textContent = "المقطع يعمل الآن";
+    });
 
-    selectMovie(0, false);
+    applyModeUI();
+    loadItem(0, false);
   </script>
 </body>
 </html>
